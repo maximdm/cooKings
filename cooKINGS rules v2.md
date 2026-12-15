@@ -23,14 +23,17 @@ with a taste for burnt dishes.
 
 | Category | Copies | Category | Copies |
 |---|---|---|---|
-| Dairy | 20 | Mushrooms | 10 |
-| Vegetables | 20 | Seafood | 10 |
-| Meat | 20 | Rice | 10 |
-| Fish | 20 | Pasta | 10 |
-| Fruits | 10 | Pepper & salt | 10 |
-| Eggs | 10 | Spices | 10 |
-| Flour | 10 | | |
-| Sugar | 10 | **Total** | **180** |
+| Dairy | 22 | Mushrooms | 5 |
+| Vegetables | 26 | Seafood | 5 |
+| Meat | 22 | Rice | 12 |
+| Fish | 8 | Pasta | 5 |
+| Fruits | 8 | Pepper & salt | 6 |
+| Eggs | 14 | Spices | 15 |
+| Flour | 20 | | |
+| Sugar | 12 | **Total** | **180** |
+
+The counts are matched to how often the 100 recipes ask for each category
+(playtest tuning - adjust after real games).
 
 ### Equipment cards - 60
 

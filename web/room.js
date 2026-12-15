@@ -282,7 +282,8 @@
       seen.add(o.id);
       let el = orderEls.get(o.id);
       if (!el) {
-        el = document.createElement('div');
+        el = document.createElement('button');
+        el.type = 'button';
         el.innerHTML = `
           <div class="orderhead"><b></b><span></span></div>
           <div class="bar"><div></div></div>

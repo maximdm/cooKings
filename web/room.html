@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>cooKINGS - your kitchen</title>
 <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/static/manifest.webmanifest">
+<script>if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('/sw.js'));</script>
 <link rel="stylesheet" href="/static/app.css">
 </head>
 <body class="phone">
@@ -12,10 +14,10 @@
   <span class="badge" id="code">----</span>
   <span class="chef king" id="chef" hidden></span>
   <span class="coins" id="coins">0</span>
-  <button id="snd" class="sound" title="Toggle sound">🔊</button>
+  <button id="snd" class="sound" title="Toggle sound" aria-label="Toggle sound">🔊</button>
 </header>
 
-<div id="turnBar" class="turnstrip"></div>
+<div id="turnBar" class="turnstrip" aria-live="polite"></div>
 <div class="turnprogress"><div id="turnProgress"></div></div>
 <div id="deckline" class="deckline"></div>
 <div id="hint" class="hint"></div>

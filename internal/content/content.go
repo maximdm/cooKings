@@ -17,6 +17,7 @@ type Card struct {
 	Kind     string `json:"kind"`
 	Effect   string `json:"effect"`
 	Copies   int    `json:"copies"`
+	Art      string `json:"art"`
 }
 
 // Recipe is an order card of the data file.

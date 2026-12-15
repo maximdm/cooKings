@@ -235,8 +235,8 @@ body.table-page .order.urgent .bar div { background: var(--red); animation: blin
 .slot.done { border-color: #4caf7d; color: #2d6b4f; background: #eef8f2; }
 .slot.wrong { border-color: var(--red); color: #a33333; background: #fbeeed; }
 .slot.equip { border-color: var(--blue); color: #1e4d80; }
-.fact { font-size: .8rem; color: #6b6152; margin-top: 8px; font-style: italic; line-height: 1.35; }
-.cuisine { font-size: .7rem; text-transform: uppercase; letter-spacing: .1em; color: #8a8070; margin-top: 4px; }
+.fact { font-size: .8rem; color: #5c5344; margin-top: 8px; font-style: italic; line-height: 1.35; }
+.cuisine { font-size: .7rem; text-transform: uppercase; letter-spacing: .1em; color: #6f6656; margin-top: 4px; }
 .burn { color: #a33333; font-weight: 800; margin-top: 6px; font-size: .85rem; }
 
 /* --- hand & card faces (mirrors the cards_examples design) --- */
@@ -638,4 +638,14 @@ body.phone { display: flex; flex-direction: column; min-height: 100dvh; }
   20% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
   75% { opacity: 1; }
   100% { opacity: 0; transform: translate(-50%, -62%) scale(1); }
+}
+
+/* --- accessibility --- */
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
 }

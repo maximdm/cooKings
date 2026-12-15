@@ -53,6 +53,7 @@ func (s *Server) Routes() http.Handler {
 	mux.HandleFunc("POST /api/rooms/{code}/action", s.handleAction)
 	mux.HandleFunc("POST /api/rooms/{code}/vote", s.handleVote)
 	mux.HandleFunc("GET /static/{file}", s.handleStatic)
+	mux.HandleFunc("GET /sw.js", s.handleServiceWorker)
 	mux.HandleFunc("GET /art/{kind}/{file}", s.handleArt)
 	mux.HandleFunc("GET /qr", s.handleQR)
 	mux.HandleFunc("GET /api/info", s.handleInfo)
@@ -312,6 +313,18 @@ func (s *Server) page(name string) http.HandlerFunc {
 		w.Header().Set("Content-Type", "text/html; charset=utf-8")
 		_, _ = w.Write(data)
 	}
+}
+
+// handleServiceWorker serves the PWA service worker from the site root so its
+// scope covers the whole game.
+func (s *Server) handleServiceWorker(w http.ResponseWriter, r *http.Request) {
+	data, err := web.FS.ReadFile("sw.js")
+	if err != nil {
+		http.NotFound(w, r)
+		return
+	}
+	w.Header().Set("Content-Type", "text/javascript; charset=utf-8")
+	_, _ = w.Write(data)
 }
 
 func (s *Server) handleStatic(w http.ResponseWriter, r *http.Request) {

@@ -14,7 +14,13 @@
   <img class="logo-img" src="/static/logo.svg" alt="cooKINGS">
   <div class="steam" aria-hidden="true"><span></span><span></span><span></span></div>
   <p class="muted tagline">Real-time cooking chaos for 3-10 chefs.</p>
-  <p class="muted tagline">Real-time cooking chaos for 3-10 chefs.</p>
+
+  <div class="cardfan" aria-hidden="true">
+    <div class="fan-card"><img src="/art/ingredient/dairy.svg" alt=""><span>Dairy</span></div>
+    <div class="fan-card eq"><img src="/art/equipment/oven.svg" alt=""><span>Oven</span></div>
+    <div class="fan-card sp"><img src="/art/special/freeze_turn.svg" alt=""><span>Freeze</span></div>
+    <div class="fan-card ch"><img src="/art/chef/toucan_chef_sabouteur.svg" alt=""><span>Cu'cu'cu</span></div>
+  </div>
 
   <section class="panel">
     <h2>Host a game</h2>
@@ -49,11 +55,41 @@
     <a class="btn" href="/story">🦜 The legend</a>
   </p>
 
-  <div class="cardfan" aria-hidden="true">
-    <div class="fan-card"><img src="/art/ingredient/dairy.svg" alt=""><span>Dairy</span></div>
-    <div class="fan-card eq"><img src="/art/equipment/oven.svg" alt=""><span>Oven</span></div>
-    <div class="fan-card sp"><img src="/art/special/freeze_turn.svg" alt=""><span>Freeze</span></div>
-    <div class="fan-card ch"><img src="/art/chef/toucan_chef_sabouteur.svg" alt=""><span>Cu'cu'cu</span></div>
+  <h2 class="center-row sampletitle">An order looks like this</h2>
+  <div class="sample-orders">
+    <div class="order sample">
+      <div class="orderhead"><b>Sushi</b><span>90s</span></div>
+      <div class="bar"><div style="width:88%"></div></div>
+      <div class="fact">Sushi began as a way to preserve fish in fermented rice.</div>
+      <div class="cuisine">Japan</div>
+      <div class="slots">
+        <span class="slot done"><img src="/art/ingredient/rice.svg" alt="">rice 2/2</span>
+        <span class="slot done"><img src="/art/ingredient/seafood.svg" alt="">seafood 1/1</span>
+        <span class="slot equip"><img src="/art/equipment/knife.svg" alt="">knife ?</span>
+      </div>
+    </div>
+    <div class="order sample">
+      <div class="orderhead"><b>Tomato Soup</b><span>90s</span></div>
+      <div class="bar"><div style="width:64%"></div></div>
+      <div class="fact">Andy Warhol reportedly ate tomato soup for lunch almost every day.</div>
+      <div class="cuisine">United States</div>
+      <div class="slots">
+        <span class="slot"><img src="/art/ingredient/vegetables.svg" alt="">vegetables 1/2</span>
+        <span class="slot"><img src="/art/ingredient/dairy.svg" alt="">dairy 0/1</span>
+        <span class="slot equip"><img src="/art/equipment/blender.svg" alt="">blender ?</span>
+      </div>
+    </div>
+    <div class="order sample">
+      <div class="orderhead"><b>Ice Cream</b><span>90s</span></div>
+      <div class="bar"><div style="width:40%"></div></div>
+      <div class="fact">George Washington reportedly spent about $200 on ice cream in 1790.</div>
+      <div class="cuisine">United States</div>
+      <div class="slots">
+        <span class="slot done"><img src="/art/ingredient/dairy.svg" alt="">dairy 2/2</span>
+        <span class="slot"><img src="/art/ingredient/sugar.svg" alt="">sugar 0/1</span>
+        <span class="slot equip"><img src="/art/equipment/freezer.svg" alt="">freezer ?</span>
+      </div>
+    </div>
   </div>
 
   <p class="muted small">Host the table screen on a laptop or TV, and join from your phone with the QR code.</p>

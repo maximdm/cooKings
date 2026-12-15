@@ -429,6 +429,11 @@ body.table-page .order.urgent .bar div { background: var(--red); animation: blin
 .fan-card.sp { border-color: rgba(154, 123, 216, .6); }
 .fan-card.ch { border-color: rgba(224, 90, 79, .6); }
 
+.sampletitle { margin: 10px 0 0; font-size: 1.1rem; }
+.sample-orders { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+.order.sample { cursor: default; font-size: .9rem; }
+.order.sample:hover { transform: none; box-shadow: 0 10px 24px rgba(0, 0, 0, .35); }
+
 /* --- table screen --- */
 .table-page { position: relative; }
 .table-page::before {

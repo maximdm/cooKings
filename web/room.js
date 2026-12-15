@@ -398,7 +398,7 @@
         (p.out ? ' out' : '') +
         (p.id === view.you ? ' me' : '') +
         (targetable ? ' can-target' : '');
-      chip.innerHTML = `${p.id === view.you ? '' : '<img class="chipcard" src="/static/cardback.svg" alt="">'}${esc(p.name)}${p.id === view.you ? ' (you)' : ''}${p.bot ? ' (bot)' : ''} <b>${p.coins ?? 0}</b>`;
+      chip.innerHTML = `${p.id === view.you ? '' : '<img class="chipcard" src="/static/cardback.svg" alt="">'}${esc(p.name)}${p.id === view.you ? ' (you)' : ''}${p.bot ? ' (bot)' : ''} <b>${p.coins ?? 0}</b> <span class="muted">· 🂠 ${p.hand ?? 0}</span>`;
       chip.onclick = () => onPlayer(p.id);
       plEl.appendChild(chip);
     }

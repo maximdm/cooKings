@@ -317,9 +317,16 @@
 
     const playersEl = $('players');
     playersEl.innerHTML = view.players
-      .map(p => `<li class="${p.id === view.current ? 'turn' : ''}">
-        <span><span class="avatar" style="background:hsl(${(p.id * 47) % 360} 55% 42%)">${esc((p.name || '?').slice(0, 1).toUpperCase())}</span>${esc(p.name)}${p.bot ? ' <span class="bot">(bot)</span>' : ''}${p.out ? ' <span class="bot">(out)</span>' : ''}</span>
-        <span class="pstats">🂠 ${p.hand ?? 0} · <b>${p.coins ?? 0}</b></span></li>`)
+      .map(p => {
+        const n = Math.min(p.hand ?? 0, 7);
+        let fan = '';
+        for (let i = 0; i < n; i++) fan += `<img src="/static/cardback.svg" style="--i:${i}" alt="">`;
+        if ((p.hand ?? 0) > 7) fan += `<em>+${(p.hand ?? 0) - 7}</em>`;
+        return `<li class="${p.id === view.current ? 'turn' : ''}">
+          <span class="pinfo"><span class="avatar" style="background:hsl(${(p.id * 47) % 360} 55% 42%)">${esc((p.name || '?').slice(0, 1).toUpperCase())}</span>
+          <span class="pname">${esc(p.name)}${p.bot ? ' <span class="bot">(bot)</span>' : ''}${p.out ? ' <span class="bot">(out)</span>' : ''}</span></span>
+          <span class="pstats"><span class="handfan">${fan}</span><b>${p.coins ?? 0}</b></span></li>`;
+      })
       .join('');
     view.players.forEach((p, i) => {
       const now = p.coins ?? 0;

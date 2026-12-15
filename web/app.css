@@ -230,6 +230,8 @@ body.table-page .order.urgent .bar div { background: var(--red); animation: blin
   background: #fff; border: 1px solid #d8cfbc; color: #292826;
 }
 .slot img { width: 16px; height: 16px; }
+.big-order .slot img { width: 22px; height: 22px; }
+.big-order .slot { font-size: .88rem; }
 .slot.done { border-color: #4caf7d; color: #2d6b4f; background: #eef8f2; }
 .slot.wrong { border-color: var(--red); color: #a33333; background: #fbeeed; }
 .slot.equip { border-color: var(--blue); color: #1e4d80; }
@@ -328,8 +330,20 @@ body.table-page .order.urgent .bar div { background: var(--red); animation: blin
 .players li.turn { color: var(--gold); font-weight: 700; }
 .players li.turn::after { content: '▶'; margin-left: 6px; font-size: .7rem; }
 .players .bot { color: var(--muted); font-size: .78rem; }
-.players .pstats { color: var(--muted); font-variant-numeric: tabular-nums; }
+.players .pstats { color: var(--muted); font-variant-numeric: tabular-nums; display: flex; align-items: center; gap: 8px; }
 .players .pstats b { color: var(--gold); }
+.players .pinfo { display: flex; align-items: center; gap: 2px; min-width: 0; }
+.players .pname { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.handfan { display: inline-flex; align-items: center; }
+.handfan img {
+  width: 14px; height: 20px;
+  margin-left: -8px;
+  transform: rotate(calc((var(--i) - 3) * 5deg));
+  transform-origin: bottom center;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .5));
+}
+.handfan img:first-child { margin-left: 0; }
+.handfan em { color: var(--muted); font-size: .7rem; margin-left: 3px; font-style: normal; }
 .avatar {
   display: inline-flex; width: 22px; height: 22px; border-radius: 50%;
   align-items: center; justify-content: center;

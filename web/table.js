@@ -283,6 +283,23 @@
     $('phaseLabel').textContent = phase;
     $('phaseLabel').classList.toggle('vote-pulse', view.phase === 'vote');
 
+    const turnBanner = $('turnBanner');
+    if (view.phase === 'playing' && view.current >= 0) {
+      turnBanner.hidden = false;
+      turnBanner.innerHTML =
+        `<span class="avatar" style="background:hsl(${(view.current * 47) % 360} 55% 42%)">${esc((playerName(view.current) || '?').slice(0, 1).toUpperCase())}</span>` +
+        ` <b>${esc(playerName(view.current))}</b> is cooking <span class="muted">· ${Math.ceil(view.turnLeft)}s</span>`;
+    } else if (view.phase === 'vote') {
+      turnBanner.hidden = false;
+      turnBanner.innerHTML = '🗳️ <b>Vote time</b> - who is the saboteur?';
+    } else if (view.phase === 'intermission') {
+      turnBanner.hidden = false;
+      turnBanner.innerHTML = '⏳ <b>Intermission</b> - next service soon';
+    } else {
+      turnBanner.hidden = true;
+    }
+    $('lobbyMsg').hidden = view.started;
+
     const windowSecs = view.turnWindow || 15;
     const progress = view.phase === 'playing' ? Math.max(0, Math.min(1, view.turnLeft / windowSecs)) : 0;
     $('turnProgress').style.width = progress * 100 + '%';
@@ -326,7 +343,7 @@
         el = document.createElement('div');
         el.innerHTML = `
           <div class="orderhead"><b></b><span></span></div>
-          <div class="bar"><div></div></div>
+          <div class="barrow"><img class="glass" src="/art/hourglass/hourglass_1.svg" alt=""><div class="bar"><div></div></div></div>
           <div class="fact"></div>
           <div class="cuisine"></div>
           <div class="slots"></div>

@@ -20,28 +20,34 @@
 <div class="turnprogress"><div id="turnProgress"></div></div>
 
 <main class="tablegrid">
-  <section class="panel">
+  <section class="panel left">
     <h2>Join with your phone</h2>
     <img id="qr" class="qr" alt="QR code to join" width="236" height="236">
     <div id="joinUrl" class="url"></div>
     <h3>Chefs</h3>
     <ul id="players" class="players"></ul>
+    <button id="start" class="primary" style="width:100%;margin-top:12px" hidden>START THE SERVICE</button>
+  </section>
 
-    <h3>Decks</h3>
-    <div class="decks">
+  <section class="tablecenter">
+    <div id="turnBanner" class="turnbanner" hidden></div>
+    <div id="lobbyMsg" class="lobbymsg">
+      <div class="lobbycards" aria-hidden="true">
+        <img src="/static/cardback.svg" alt="">
+        <img src="/static/cardback_order.svg" alt="">
+      </div>
+      <b>Waiting for the chefs…</b>
+      <p class="muted">Scan the QR code with your phone, then press START when everyone is seated. Empty chairs are filled by bots.</p>
+    </div>
+    <div id="orders" class="orders table-orders"></div>
+    <div class="decks table-decks">
       <div class="deck"><img src="/static/cardback.svg" alt=""><div><b id="deckCount">0</b><span>draw</span></div></div>
       <div class="deck"><img src="/static/cardback_order.svg" alt=""><div><b id="orderCount">0</b><span>orders</span></div></div>
       <div class="deck"><div class="discardcard" id="discardTop">-</div><div><b id="discardCount">0</b><span>discard</span></div></div>
     </div>
-
-    <button id="start" class="primary" style="width:100%;margin-top:12px" hidden>START THE SERVICE</button>
   </section>
 
-  <section>
-    <div id="orders" class="orders table-orders"></div>
-  </section>
-
-  <aside class="panel">
+  <aside class="panel right">
     <h3 style="margin-top:0">Kitchen feed</h3>
     <ul id="feed" class="feed" style="padding:0"></ul>
   </aside>

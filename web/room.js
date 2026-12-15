@@ -21,6 +21,7 @@
   let lastFeedLine = '';
 
   const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const PLAYER_TARGETS = ['swap_turn', 'change_hands', 'minus_one_card', 'plus_one_card'];
   const EFFECT_LABEL = {
     freeze: 'Freeze an order',
@@ -265,7 +266,7 @@
 
     $('deckline').innerHTML =
       `<img src="/static/cardback.svg" alt=""> ${view.deckCount ?? 0} draw · ` +
-      `${view.discardCount ?? 0} discard${view.discardTop ? ' (top: ' + view.discardTop + ')' : ''}`;
+      `${view.discardCount ?? 0} discard${view.discardTop ? ' (top: ' + esc(view.discardTop) + ')' : ''}`;
 
     const windowSecs = view.turnWindow || 15;
     const prog = view.phase === 'playing' ? Math.max(0, Math.min(1, view.turnLeft / windowSecs)) : 0;
@@ -352,7 +353,7 @@
         (p.out ? ' out' : '') +
         (p.id === view.you ? ' me' : '') +
         (targetable ? ' can-target' : '');
-      chip.innerHTML = `${p.id === view.you ? '' : '<img class="chipcard" src="/static/cardback.svg" alt="">'}${p.name}${p.id === view.you ? ' (you)' : ''}${p.bot ? ' (bot)' : ''} <b>${p.coins ?? 0}</b>`;
+      chip.innerHTML = `${p.id === view.you ? '' : '<img class="chipcard" src="/static/cardback.svg" alt="">'}${esc(p.name)}${p.id === view.you ? ' (you)' : ''}${p.bot ? ' (bot)' : ''} <b>${p.coins ?? 0}</b>`;
       chip.onclick = () => onPlayer(p.id);
       plEl.appendChild(chip);
     }
@@ -465,7 +466,7 @@
       voteSig = '';
     }
 
-    $('feed').innerHTML = view.feed.map(line => `<li>${line}</li>`).join('');
+    $('feed').innerHTML = view.feed.map(line => `<li>${esc(line)}</li>`).join('');
 
     if (myTurn && lastTurn !== view.you && navigator.vibrate) navigator.vibrate(150);
     if (myTurn && lastTurn !== view.you) SFX.turn();

@@ -58,6 +58,8 @@ type Room struct {
 	started    bool
 	voteStart  time.Time
 	finished   time.Time
+	createdAt  time.Time
+	onDone     func()
 	turnPlayer  int
 	turnStarted time.Time
 }
@@ -73,9 +75,10 @@ func newRoom(code, hostToken string, mode engine.Mode, seats int, cfg engine.Con
 		recipes:   recipes,
 		rng:       rand.New(rand.NewSource(time.Now().UnixNano())),
 		botDelay:  botDelay,
-		turnPlayer: -1,
 		seats:     make([]*Seat, seats),
 		subs:      map[int64]*sub{},
+		createdAt: time.Now(),
+		turnPlayer: -1,
 	}
 }
 
@@ -129,7 +132,6 @@ func (r *Room) Start() error {
 	}
 	r.eng = engine.New(r.cfg, r.Mode, r.cards, r.recipes, names, time.Now().UnixNano())
 	r.started = true
-	go r.loop()
 	return nil
 }
 
@@ -165,8 +167,13 @@ func (r *Room) loop() {
 	defer ticker.Stop()
 	for range ticker.C {
 		r.mu.Lock()
-		if !r.finished.IsZero() && time.Since(r.finished) > roomTTL {
+		done := (!r.started && time.Since(r.createdAt) > roomTTL) ||
+			(r.started && !r.finished.IsZero() && time.Since(r.finished) > roomTTL)
+		if done {
 			r.mu.Unlock()
+			if r.onDone != nil {
+				r.onDone()
+			}
 			return
 		}
 		if r.eng != nil && !r.eng.Over() {

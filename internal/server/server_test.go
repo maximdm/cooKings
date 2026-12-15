@@ -6,6 +6,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"testing"
+	"time"
 
 	"cookings/engine"
 )
@@ -157,6 +158,23 @@ func TestArtAndInfo(t *testing.T) {
 	h.ServeHTTP(rec, req)
 	if rec.Code != http.StatusNotFound {
 		t.Fatalf("missing art = %d, want 404", rec.Code)
+	}
+}
+
+func TestRoomCleanup(t *testing.T) {
+	s := testServer()
+	room := newRoom("TEST", "host", engine.ModeMischief, 3, s.cfg, s.cards, s.recipes, 0)
+	done := make(chan struct{})
+	room.onDone = func() { close(done) }
+	go room.loop()
+	room.mu.Lock()
+	room.started = true
+	room.finished = time.Now().Add(-roomTTL - time.Minute)
+	room.mu.Unlock()
+	select {
+	case <-done:
+	case <-time.After(2 * time.Second):
+		t.Fatal("room was not cleaned up")
 	}
 }
 

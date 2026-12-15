@@ -112,9 +112,15 @@ func (s *Server) handleCreate(w http.ResponseWriter, r *http.Request) {
 	code := s.newCode()
 	hostToken := newToken()
 	room := newRoom(code, hostToken, mode, req.Seats, s.cfg, s.cards, s.recipes, s.BotDelay)
+	room.onDone = func() {
+		s.mu.Lock()
+		delete(s.rooms, code)
+		s.mu.Unlock()
+	}
 	s.mu.Lock()
 	s.rooms[code] = room
 	s.mu.Unlock()
+	go room.loop()
 	writeJSON(w, 200, map[string]any{"code": code, "hostToken": hostToken})
 }
 
@@ -128,7 +134,7 @@ func (s *Server) handleJoin(w http.ResponseWriter, r *http.Request) {
 		Name string `json:"name"`
 	}
 	_ = json.NewDecoder(r.Body).Decode(&req)
-	name := strings.TrimSpace(req.Name)
+	name := strings.Join(strings.Fields(req.Name), " ")
 	if name == "" {
 		name = "Chef"
 	}

@@ -5,6 +5,7 @@
   const autoStart = params.get('auto') === '1';
   let autoStarted = false;
   const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   let view = null;
   let lastFeed = [];
   let soundOn = true;
@@ -95,7 +96,7 @@
       } catch (_) { /* keep localhost */ }
     }
     const url = origin + '/room/' + code;
-    $('joinUrl').innerHTML = `<a href="${url}" target="_blank">${url}</a>`;
+    $('joinUrl').innerHTML = `<a href="${esc(url)}" target="_blank">${esc(url)}</a>`;
     if (onLocalhost && origin === location.origin) {
       $('qr').hidden = true;
       $('joinUrl').innerHTML +=
@@ -300,7 +301,7 @@
     const playersEl = $('players');
     playersEl.innerHTML = view.players
       .map(p => `<li class="${p.id === view.current ? 'turn' : ''}">
-        <span><span class="avatar" style="background:hsl(${(p.id * 47) % 360} 55% 42%)">${(p.name || '?').slice(0, 1).toUpperCase()}</span>${p.name}${p.bot ? ' <span class="bot">(bot)</span>' : ''}${p.out ? ' <span class="bot">(out)</span>' : ''}</span>
+        <span><span class="avatar" style="background:hsl(${(p.id * 47) % 360} 55% 42%)">${esc((p.name || '?').slice(0, 1).toUpperCase())}</span>${esc(p.name)}${p.bot ? ' <span class="bot">(bot)</span>' : ''}${p.out ? ' <span class="bot">(out)</span>' : ''}</span>
         <span class="pstats">🂠 ${p.hand ?? 0} · <b>${p.coins ?? 0}</b></span></li>`)
       .join('');
     view.players.forEach((p, i) => {
@@ -385,7 +386,7 @@
       ordersEl.innerHTML = '<p class="muted" style="padding:0 16px">No orders on the table right now…</p>';
     }
 
-    $('feed').innerHTML = view.feed.map(line => `<li>${line}</li>`).join('');
+    $('feed').innerHTML = view.feed.map(line => `<li>${esc(line)}</li>`).join('');
 
     const inter = $('intermission');
     if (view.phase === 'intermission') {
@@ -412,7 +413,7 @@
         winner.innerHTML =
           `<div class="confetti">${confetti()}</div>` +
           `<div class="trophy">👑</div>` +
-          `<div class="winname">${playerName(view.winner)} wins!</div>` +
+          `<div class="winname">${esc(playerName(view.winner))} wins!</div>` +
           `<div class="winsub">${(view.players.find(p => p.id === view.winner) || {}).coins ?? 0} coins · ${view.service} services</div>` +
           `<div class="winner-actions">` +
           `<a class="btn" href="/">Main menu</a>` +

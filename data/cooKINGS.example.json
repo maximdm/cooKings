@@ -1,0 +1,153 @@
+{
+  "version": "2.0.0",
+  "cards": [
+    {
+      "id": "CK-ING-001",
+      "type": "ingredient",
+      "name": "Dairy",
+      "category": "dairy",
+      "copies": 20,
+      "art": "ingredient cards/dairy.svg"
+    },
+    {
+      "id": "CK-ING-002",
+      "type": "ingredient",
+      "name": "Vegetables",
+      "category": "vegetables",
+      "copies": 20,
+      "art": "ingredient cards/vegetables.svg"
+    },
+    {
+      "id": "CK-ING-011",
+      "type": "ingredient",
+      "name": "Rice",
+      "category": "rice",
+      "copies": 10,
+      "art": "ingredient cards/rice.svg"
+    },
+    {
+      "id": "CK-ING-012",
+      "type": "ingredient",
+      "name": "Seafood",
+      "category": "seafood",
+      "copies": 10,
+      "art": "ingredient cards/seafood.svg"
+    },
+    {
+      "id": "CK-EQP-001",
+      "type": "equipment",
+      "name": "Knife",
+      "kind": "knife",
+      "value": 1,
+      "copies": 10,
+      "art": "equipment cards/knife.svg"
+    },
+    {
+      "id": "CK-EQP-003",
+      "type": "equipment",
+      "name": "Pan",
+      "kind": "pan",
+      "value": 1,
+      "copies": 10,
+      "art": "equipment cards/pan.svg"
+    },
+    {
+      "id": "CK-EQP-005",
+      "type": "equipment",
+      "name": "Blender",
+      "kind": "blender",
+      "value": 2,
+      "copies": 5,
+      "art": "equipment cards/blender.svg"
+    },
+    {
+      "id": "CK-SPC-001",
+      "type": "special",
+      "name": "Freeze",
+      "effect": "freeze",
+      "copies": 10,
+      "art": "special cards/freeze_turn.svg"
+    },
+    {
+      "id": "CK-SPC-002",
+      "type": "special",
+      "name": "Burn Kitchen",
+      "effect": "burn_kitchen",
+      "copies": 5,
+      "art": "special cards/burn kitchen.svg"
+    },
+    {
+      "id": "CK-CHF-001",
+      "type": "chef",
+      "name": "King Chef",
+      "role": "king",
+      "copies": 8,
+      "art": "cards_examples/chef_card_front_kuku.svg"
+    },
+    {
+      "id": "CK-CHF-009",
+      "type": "chef",
+      "name": "Cu'cu'cu",
+      "role": "saboteur",
+      "copies": 2,
+      "art": "cards_examples/chef_card_front_cucucu.svg"
+    }
+  ],
+  "recipes": [
+    {
+      "id": "CK-ORD-001",
+      "name": "Sushi",
+      "cuisine": "Japan",
+      "ingredients": { "rice": 2, "seafood": 1 },
+      "equipment": "knife",
+      "timeSeconds": 90,
+      "difficulty": "medium"
+    },
+    {
+      "id": "CK-ORD-002",
+      "name": "Carbonara",
+      "cuisine": "Italy",
+      "ingredients": { "pasta": 1, "meat": 1, "dairy": 1, "eggs": 1 },
+      "equipment": "pan",
+      "timeSeconds": 90,
+      "difficulty": "medium"
+    },
+    {
+      "id": "CK-ORD-003",
+      "name": "Tomato Soup",
+      "cuisine": "United States",
+      "fact": "Pop artist Andy Warhol reportedly ate tomato soup for lunch almost every day for 20 years straight.",
+      "ingredients": { "vegetables": 2, "dairy": 1 },
+      "equipment": "blender",
+      "timeSeconds": 90,
+      "difficulty": "easy"
+    },
+    {
+      "id": "CK-ORD-004",
+      "name": "Paella",
+      "cuisine": "Spain",
+      "ingredients": { "rice": 2, "seafood": 1, "vegetables": 1 },
+      "equipment": "pan",
+      "timeSeconds": 90,
+      "difficulty": "hard"
+    },
+    {
+      "id": "CK-ORD-005",
+      "name": "Omelette",
+      "cuisine": "France",
+      "ingredients": { "eggs": 2, "dairy": 1, "vegetables": 1 },
+      "equipment": "pan",
+      "timeSeconds": 90,
+      "difficulty": "easy"
+    },
+    {
+      "id": "CK-ORD-006",
+      "name": "Ramen",
+      "cuisine": "Japan",
+      "ingredients": { "pasta": 1, "meat": 1, "vegetables": 1, "eggs": 1 },
+      "equipment": "steamer",
+      "timeSeconds": 90,
+      "difficulty": "hard"
+    }
+  ]
+}

@@ -1,0 +1,1130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>cooKINGS - order cards (playtest)</title>
+<style>
+@page { size: A4 portrait; margin: 6mm; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: 'Segoe UI', system-ui, sans-serif; background: #ddd; }
+.sheet { display: grid; grid-template-columns: repeat(3, 63.5mm); grid-auto-rows: 88.9mm; gap: 3mm; padding: 3mm; justify-content: center; }
+.card { width: 63.5mm; height: 88.9mm; background: linear-gradient(160deg, #3b7fd4, #275f9f); color: #fff; border-radius: 3mm; padding: 3.5mm; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 0 2px #0004; font-family: 'Martina', 'Segoe UI', system-ui, sans-serif; }
+.card h2 { margin: 0; font-size: 6.5mm; line-height: 1; text-transform: uppercase; letter-spacing: .2mm; }
+.meta { font-size: 2.6mm; opacity: .8; margin: 1mm 0 2mm; }
+.reqs { display: flex; flex-wrap: wrap; gap: 1mm; }
+.req { display: inline-flex; align-items: center; gap: 1mm; font-size: 2.9mm; background: #ffffff26; padding: .7mm 1.5mm; border-radius: 2mm; }
+.req img { width: 4.2mm; height: 4.2mm; }
+.equip { display: flex; align-items: center; gap: 1.5mm; font-size: 3.1mm; margin-top: 1.6mm; background: #00000030; border-radius: 2mm; padding: .8mm 1.5mm; align-self: flex-start; }
+.equip img { width: 5.2mm; height: 5.2mm; }
+.fact { margin-top: auto; font-size: 2.8mm; line-height: 1.3; background: #00000026; border-radius: 2mm; padding: 1.6mm; }
+@media print {
+  body { background: none; }
+  .sheet { padding: 0; gap: 2.5mm; }
+  .card { box-shadow: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+<div class="card">
+  <h2>Sushi</h2>
+  <div class="meta">Japan &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/rice.svg" alt=""><span>rice x2</span></span>
+    <span class="req"><img src="../ingredient%20cards/seafood.svg" alt=""><span>seafood x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/knife.svg" alt=""><span>knife</span></div>
+  <div class="fact">Sushi began as a way to preserve fish in fermented rice - the rice was thrown away and only the fish was eaten.</div>
+</div>
+<div class="card">
+  <h2>Carbonara</h2>
+  <div class="meta">Italy &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><span>pasta x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/meat.svg" alt=""><span>meat x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/dairy.svg" alt=""><span>dairy x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/eggs.svg" alt=""><span>eggs x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/pan.svg" alt=""><span>pan</span></div>
+  <div class="fact">Carbonara is said to have been born in Rome after WWII, inspired by American soldiers&#39; bacon and eggs.</div>
+</div>
+<div class="card">
+  <h2>Tomato Soup</h2>
+  <div class="meta">United States &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/vegetables.svg" alt=""><span>vegetables x2</span></span>
+    <span class="req"><img src="../ingredient%20cards/dairy.svg" alt=""><span>dairy x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/blender.svg" alt=""><span>blender</span></div>
+  <div class="fact">Pop artist Andy Warhol reportedly ate tomato soup for lunch almost every day for 20 years straight.</div>
+</div>
+<div class="card">
+  <h2>Paella</h2>
+  <div class="meta">Spain &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/rice.svg" alt=""><span>rice x2</span></span>
+    <span class="req"><img src="../ingredient%20cards/seafood.svg" alt=""><span>seafood x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/vegetables.svg" alt=""><span>vegetables x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/pan.svg" alt=""><span>pan</span></div>
+  <div class="fact">Paella is named after the pan it is cooked in - &#39;paella&#39; is the Valencian word for frying pan.</div>
+</div>
+<div class="card">
+  <h2>Omelette</h2>
+  <div class="meta">France &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/eggs.svg" alt=""><span>eggs x2</span></span>
+    <span class="req"><img src="../ingredient%20cards/dairy.svg" alt=""><span>dairy x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/vegetables.svg" alt=""><span>vegetables x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/pan.svg" alt=""><span>pan</span></div>
+  <div class="fact">A French omelette is rolled, not folded - the folded version is the American diner style.</div>
+</div>
+<div class="card">
+  <h2>Ramen</h2>
+  <div class="meta">Japan &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><span>pasta x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/meat.svg" alt=""><span>meat x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/vegetables.svg" alt=""><span>vegetables x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/eggs.svg" alt=""><span>eggs x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/steamer.svg" alt=""><span>steamer</span></div>
+  <div class="fact">Instant ramen topped a Japanese poll of the best inventions of the 20th century - beating karaoke and the Walkman.</div>
+</div>
+<div class="card">
+  <h2>Salmon Sashimi</h2>
+  <div class="meta">Japan &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/fish.svg" alt=""><span>fish x2</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/knife.svg" alt=""><span>knife</span></div>
+  <div class="fact">Sashimi is just the fish - no rice. Sushi chefs say the rice is the hard part, not the fish.</div>
+</div>
+<div class="card">
+  <h2>Mushroom Risotto</h2>
+  <div class="meta">Italy &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/rice.svg" alt=""><span>rice x2</span></span>
+    <span class="req"><img src="../ingredient%20cards/mushroom.svg" alt=""><span>mushrooms x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/dairy.svg" alt=""><span>dairy x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/pan.svg" alt=""><span>pan</span></div>
+  <div class="fact">Risotto is stirred constantly on purpose: the rice releases starch, and that makes it creamy - no cream needed.</div>
+</div>
+<div class="card">
+  <h2>French Toast</h2>
+  <div class="meta">France &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/flour.svg" alt=""><span>flour x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/eggs.svg" alt=""><span>eggs x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/dairy.svg" alt=""><span>dairy x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/sugar.svg" alt=""><span>sugar x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/pan.svg" alt=""><span>pan</span></div>
+  <div class="fact">Despite the name, French toast is ancient - Romans ate it, and it was originally a way to use stale bread.</div>
+</div>
+<div class="card">
+  <h2>Egg Fried Rice</h2>
+  <div class="meta">China &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/rice.svg" alt=""><span>rice x2</span></span>
+    <span class="req"><img src="../ingredient%20cards/eggs.svg" alt=""><span>eggs x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/vegetables.svg" alt=""><span>vegetables x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/pan.svg" alt=""><span>pan</span></div>
+  <div class="fact">Fried rice was a leftover dish: day-old rice is drier, so it fries instead of steaming into mush.</div>
+</div>
+<div class="card">
+  <h2>Mushroom Soup</h2>
+  <div class="meta">France &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/mushroom.svg" alt=""><span>mushrooms x2</span></span>
+    <span class="req"><img src="../ingredient%20cards/dairy.svg" alt=""><span>dairy x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/flour.svg" alt=""><span>flour x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/blender.svg" alt=""><span>blender</span></div>
+  <div class="fact">On the tree of life, mushrooms are closer to animals than to plants.</div>
+</div>
+<div class="card">
+  <h2>Pizza Margherita</h2>
+  <div class="meta">Italy &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/flour.svg" alt=""><span>flour x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/dairy.svg" alt=""><span>dairy x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/vegetables.svg" alt=""><span>vegetables x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/oven.svg" alt=""><span>oven</span></div>
+  <div class="fact">Legend says the Margherita was named for Queen Margherita in 1889 - tomato, mozzarella and basil matching the Italian flag.</div>
+</div>
+<div class="card">
+  <h2>Macarons</h2>
+  <div class="meta">France &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/flour.svg" alt=""><span>flour x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/sugar.svg" alt=""><span>sugar x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/eggs.svg" alt=""><span>eggs x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/dairy.svg" alt=""><span>dairy x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/oven.svg" alt=""><span>oven</span></div>
+  <div class="fact">Macarons are so sensitive to humidity that pastry chefs say a rainy day can ruin a whole batch.</div>
+</div>
+<div class="card">
+  <h2>Chocolate Cake</h2>
+  <div class="meta">United States &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/flour.svg" alt=""><span>flour x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/sugar.svg" alt=""><span>sugar x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/eggs.svg" alt=""><span>eggs x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/dairy.svg" alt=""><span>dairy x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/oven.svg" alt=""><span>oven</span></div>
+  <div class="fact">Chocolate was a drink for centuries before anyone thought to bake it into a cake.</div>
+</div>
+<div class="card">
+  <h2>Apple Pie</h2>
+  <div class="meta">England &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/fruit.svg" alt=""><span>fruits x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/flour.svg" alt=""><span>flour x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/sugar.svg" alt=""><span>sugar x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/oven.svg" alt=""><span>oven</span></div>
+  <div class="fact">Apple pie is English, not American - &#39;as American as apple pie&#39; only took off around WWII.</div>
+</div>
+<div class="card">
+  <h2>Grilled Cheese</h2>
+  <div class="meta">United States &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/flour.svg" alt=""><span>flour x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/dairy.svg" alt=""><span>dairy x2</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/grill.svg" alt=""><span>grill</span></div>
+  <div class="fact">The sandwich is named after the Earl of Sandwich, who reportedly wanted meat between bread so he could keep playing cards.</div>
+</div>
+<div class="card">
+  <h2>Ice Cream</h2>
+  <div class="meta">United States &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/dairy.svg" alt=""><span>dairy x2</span></span>
+    <span class="req"><img src="../ingredient%20cards/sugar.svg" alt=""><span>sugar x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/eggs.svg" alt=""><span>eggs x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/freezer.svg" alt=""><span>freezer</span></div>
+  <div class="fact">George Washington reportedly spent about $200 on ice cream in 1790 - a small fortune at the time.</div>
+</div>
+<div class="card">
+  <h2>Tiramisu</h2>
+  <div class="meta">Italy &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/eggs.svg" alt=""><span>eggs x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/dairy.svg" alt=""><span>dairy x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/sugar.svg" alt=""><span>sugar x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/flour.svg" alt=""><span>flour x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/freezer.svg" alt=""><span>freezer</span></div>
+  <div class="fact">Tiramisu means &#39;pick me up&#39; in Italian - and it was supposedly invented in Treviso in the 1960s-70s.</div>
+</div>
+<div class="card">
+  <h2>Pesto</h2>
+  <div class="meta">Italy &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/vegetables.svg" alt=""><span>vegetables x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/dairy.svg" alt=""><span>dairy x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/spices.svg" alt=""><span>spices x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/food_processor.svg" alt=""><span>food processor</span></div>
+  <div class="fact">Pesto comes from &#39;pestare&#39; - to pound. Traditionally it is made in a mortar, not a food processor.</div>
+</div>
+<div class="card">
+  <h2>Fish &amp; Chips</h2>
+  <div class="meta">England &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/fish.svg" alt=""><span>fish x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/vegetables.svg" alt=""><span>vegetables x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/flour.svg" alt=""><span>flour x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/pan.svg" alt=""><span>pan</span></div>
+  <div class="fact">Fish and chips were reportedly exempt from rationing in WWII Britain - comfort food was a national priority.</div>
+</div>
+<div class="card">
+  <h2>Lasagna</h2>
+  <div class="meta">Italy &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><span>pasta x2</span></span>
+    <span class="req"><img src="../ingredient%20cards/meat.svg" alt=""><span>meat x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/dairy.svg" alt=""><span>dairy x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/oven.svg" alt=""><span>oven</span></div>
+  <div class="fact">The oldest known lasagna recipe is from 14th-century Naples - and it had no tomato, since tomatoes were unknown in Europe.</div>
+</div>
+<div class="card">
+  <h2>Dumplings</h2>
+  <div class="meta">China &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/flour.svg" alt=""><span>flour x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/meat.svg" alt=""><span>meat x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/vegetables.svg" alt=""><span>vegetables x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/steamer.svg" alt=""><span>steamer</span></div>
+  <div class="fact">In northern China dumplings are shaped like ancient gold ingots - eating them at New Year is said to bring wealth.</div>
+</div>
+<div class="card">
+  <h2>Pho</h2>
+  <div class="meta">Vietnam &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/rice.svg" alt=""><span>rice x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/meat.svg" alt=""><span>meat x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/vegetables.svg" alt=""><span>vegetables x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/spices.svg" alt=""><span>spices x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/steamer.svg" alt=""><span>steamer</span></div>
+  <div class="fact">Pho is a breakfast food in Vietnam - a hot bowl of broth at 7 am is completely normal.</div>
+</div>
+<div class="card">
+  <h2>Pad Thai</h2>
+  <div class="meta">Thailand &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/rice.svg" alt=""><span>rice x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/eggs.svg" alt=""><span>eggs x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/vegetables.svg" alt=""><span>vegetables x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/spices.svg" alt=""><span>spices x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/pan.svg" alt=""><span>pan</span></div>
+  <div class="fact">Thailand&#39;s government promoted pad thai nationally in the 1940s to encourage noodles and cut rice consumption.</div>
+</div>
+<div class="card">
+  <h2>Mango Sticky Rice</h2>
+  <div class="meta">Thailand &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/rice.svg" alt=""><span>rice x2</span></span>
+    <span class="req"><img src="../ingredient%20cards/fruit.svg" alt=""><span>fruits x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/sugar.svg" alt=""><span>sugar x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/steamer.svg" alt=""><span>steamer</span></div>
+  <div class="fact">Sticky rice is steamed, never boiled - the grains absorb water without releasing their starch.</div>
+</div>
+<div class="card">
+  <h2>Tempura</h2>
+  <div class="meta">Japan &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/vegetables.svg" alt=""><span>vegetables x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/fish.svg" alt=""><span>fish x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/flour.svg" alt=""><span>flour x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/pan.svg" alt=""><span>pan</span></div>
+  <div class="fact">Tempura came to Japan with Portuguese traders in the 16th century - the name is thought to relate to &#39;tempora&#39;, a fasting period.</div>
+</div>
+<div class="card">
+  <h2>Miso Soup</h2>
+  <div class="meta">Japan &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/mushroom.svg" alt=""><span>mushrooms x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/vegetables.svg" alt=""><span>vegetables x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/spices.svg" alt=""><span>spices x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/pan.svg" alt=""><span>pan</span></div>
+  <div class="fact">Miso is fermented soybean paste - some of it is aged for years, like wine.</div>
+</div>
+<div class="card">
+  <h2>Kung Pao Chicken</h2>
+  <div class="meta">China &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/meat.svg" alt=""><span>meat x2</span></span>
+    <span class="req"><img src="../ingredient%20cards/spices.svg" alt=""><span>spices x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/vegetables.svg" alt=""><span>vegetables x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/pan.svg" alt=""><span>pan</span></div>
+  <div class="fact">Kung Pao is named after Ding Baozhen, a Qing dynasty official nicknamed Kung Pao.</div>
+</div>
+<div class="card">
+  <h2>Peking Duck</h2>
+  <div class="meta">China &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/meat.svg" alt=""><span>meat x2</span></span>
+    <span class="req"><img src="../ingredient%20cards/spices.svg" alt=""><span>spices x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/sugar.svg" alt=""><span>sugar x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/oven.svg" alt=""><span>oven</span></div>
+  <div class="fact">Peking duck is roasted until the skin is glass-crisp - the skin is often served separately, dipped in sugar.</div>
+</div>
+<div class="card">
+  <h2>Butter Chicken</h2>
+  <div class="meta">India &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/meat.svg" alt=""><span>meat x2</span></span>
+    <span class="req"><img src="../ingredient%20cards/dairy.svg" alt=""><span>dairy x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/spices.svg" alt=""><span>spices x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/pan.svg" alt=""><span>pan</span></div>
+  <div class="fact">Butter chicken was reportedly invented by accident in 1950s Delhi, from leftover tandoori chicken in a tomato-butter sauce.</div>
+</div>
+<div class="card">
+  <h2>Naan</h2>
+  <div class="meta">India &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/flour.svg" alt=""><span>flour x2</span></span>
+    <span class="req"><img src="../ingredient%20cards/dairy.svg" alt=""><span>dairy x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/oven.svg" alt=""><span>oven</span></div>
+  <div class="fact">Naan is stuck to the inside wall of a tandoor clay oven - gravity does the flipping.</div>
+</div>
+<div class="card">
+  <h2>Biryani</h2>
+  <div class="meta">India &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/rice.svg" alt=""><span>rice x2</span></span>
+    <span class="req"><img src="../ingredient%20cards/meat.svg" alt=""><span>meat x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/spices.svg" alt=""><span>spices x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/pan.svg" alt=""><span>pan</span></div>
+  <div class="fact">Biryani comes from the Persian word &#39;birian&#39; - fried before cooking - and every region insists its version is the best.</div>
+</div>
+<div class="card">
+  <h2>Tikka Masala</h2>
+  <div class="meta">India &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/meat.svg" alt=""><span>meat x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/dairy.svg" alt=""><span>dairy x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/spices.svg" alt=""><span>spices x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/vegetables.svg" alt=""><span>vegetables x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/grill.svg" alt=""><span>grill</span></div>
+  <div class="fact">Chicken tikka masala is often called Britain&#39;s national dish - and Scotland and India both claim to have invented it.</div>
+</div>
+<div class="card">
+  <h2>Samosa</h2>
+  <div class="meta">India &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/flour.svg" alt=""><span>flour x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/vegetables.svg" alt=""><span>vegetables x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/spices.svg" alt=""><span>spices x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/pan.svg" alt=""><span>pan</span></div>
+  <div class="fact">Samosas traveled the Silk Road - the word comes from the Persian &#39;sanbosag&#39;.</div>
+</div>
+<div class="card">
+  <h2>Dal</h2>
+  <div class="meta">India &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/vegetables.svg" alt=""><span>vegetables x2</span></span>
+    <span class="req"><img src="../ingredient%20cards/spices.svg" alt=""><span>spices x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/pan.svg" alt=""><span>pan</span></div>
+  <div class="fact">Lentils have been eaten in the Indian subcontinent for thousands of years - dal may be one of the oldest cooked dishes on Earth.</div>
+</div>
+<div class="card">
+  <h2>Yakitori</h2>
+  <div class="meta">Japan &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/meat.svg" alt=""><span>meat x2</span></span>
+    <span class="req"><img src="../ingredient%20cards/spices.svg" alt=""><span>spices x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/grill.svg" alt=""><span>grill</span></div>
+  <div class="fact">Yakitori means &#39;grilled bird&#39; - and in Japan even the skin and cartilage are fair game.</div>
+</div>
+<div class="card">
+  <h2>Onigiri</h2>
+  <div class="meta">Japan &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/rice.svg" alt=""><span>rice x2</span></span>
+    <span class="req"><img src="../ingredient%20cards/fish.svg" alt=""><span>fish x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/knife.svg" alt=""><span>knife</span></div>
+  <div class="fact">Onigiri predates cutlery - rice balls have been found at Japanese sites over a thousand years old.</div>
+</div>
+<div class="card">
+  <h2>Bibimbap</h2>
+  <div class="meta">South Korea &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/rice.svg" alt=""><span>rice x2</span></span>
+    <span class="req"><img src="../ingredient%20cards/vegetables.svg" alt=""><span>vegetables x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/eggs.svg" alt=""><span>eggs x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/meat.svg" alt=""><span>meat x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/pan.svg" alt=""><span>pan</span></div>
+  <div class="fact">Bibimbap means &#39;mixed rice&#39; - the stone bowl version keeps it sizzling at the table.</div>
+</div>
+<div class="card">
+  <h2>Korean BBQ</h2>
+  <div class="meta">South Korea &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/meat.svg" alt=""><span>meat x2</span></span>
+    <span class="req"><img src="../ingredient%20cards/vegetables.svg" alt=""><span>vegetables x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/spices.svg" alt=""><span>spices x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/grill.svg" alt=""><span>grill</span></div>
+  <div class="fact">Korean barbecue is a social event: the meat is grilled at the table and wrapped in lettuce by whoever eats it.</div>
+</div>
+<div class="card">
+  <h2>Spring Rolls</h2>
+  <div class="meta">China &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/flour.svg" alt=""><span>flour x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/vegetables.svg" alt=""><span>vegetables x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/seafood.svg" alt=""><span>seafood x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/pan.svg" alt=""><span>pan</span></div>
+  <div class="fact">Spring rolls are eaten for Lunar New Year - the golden shape is said to look like gold bars.</div>
+</div>
+<div class="card">
+  <h2>Ratatouille</h2>
+  <div class="meta">France &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/vegetables.svg" alt=""><span>vegetables x3</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/oven.svg" alt=""><span>oven</span></div>
+  <div class="fact">Ratatouille is from Nice - the movie made it famous, but the dish is much older than cinema.</div>
+</div>
+<div class="card">
+  <h2>Bouillabaisse</h2>
+  <div class="meta">France &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/fish.svg" alt=""><span>fish x2</span></span>
+    <span class="req"><img src="../ingredient%20cards/vegetables.svg" alt=""><span>vegetables x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/spices.svg" alt=""><span>spices x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/pan.svg" alt=""><span>pan</span></div>
+  <div class="fact">Bouillabaisse started as Marseille fishermen&#39;s soup, made from the fish they could not sell.</div>
+</div>
+<div class="card">
+  <h2>Quiche</h2>
+  <div class="meta">France &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/flour.svg" alt=""><span>flour x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/eggs.svg" alt=""><span>eggs x2</span></span>
+    <span class="req"><img src="../ingredient%20cards/dairy.svg" alt=""><span>dairy x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/oven.svg" alt=""><span>oven</span></div>
+  <div class="fact">Quiche comes from the German &#39;Kuchen&#39; (cake) - the Lorraine version with bacon is the most famous.</div>
+</div>
+<div class="card">
+  <h2>Fondue</h2>
+  <div class="meta">Switzerland &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/dairy.svg" alt=""><span>dairy x2</span></span>
+    <span class="req"><img src="../ingredient%20cards/flour.svg" alt=""><span>flour x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/pan.svg" alt=""><span>pan</span></div>
+  <div class="fact">Fondue was a way to use hard cheese and stale bread - now it is a national dish.</div>
+</div>
+<div class="card">
+  <h2>Raclette</h2>
+  <div class="meta">Switzerland &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/dairy.svg" alt=""><span>dairy x2</span></span>
+    <span class="req"><img src="../ingredient%20cards/vegetables.svg" alt=""><span>vegetables x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/grill.svg" alt=""><span>grill</span></div>
+  <div class="fact">Raclette is named after &#39;racler&#39; - to scrape - because the melted cheese is scraped off the wheel.</div>
+</div>
+<div class="card">
+  <h2>Schnitzel</h2>
+  <div class="meta">Austria &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/meat.svg" alt=""><span>meat x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/flour.svg" alt=""><span>flour x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/eggs.svg" alt=""><span>eggs x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/pan.svg" alt=""><span>pan</span></div>
+  <div class="fact">In Austria, a genuine Wiener Schnitzel must be veal - breaded pork is called &#39;Schnitzel Wiener Art&#39;.</div>
+</div>
+<div class="card">
+  <h2>Pretzel</h2>
+  <div class="meta">Germany &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/flour.svg" alt=""><span>flour x2</span></span>
+    <span class="req"><img src="../ingredient%20cards/sugar.svg" alt=""><span>sugar x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/Salt%20and%20pepper%20shakers.svg" alt=""><span>pepper & salt x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/oven.svg" alt=""><span>oven</span></div>
+  <div class="fact">The pretzel&#39;s loop is said to resemble crossed arms in prayer - and the shape may be over a thousand years old.</div>
+</div>
+<div class="card">
+  <h2>Waffles</h2>
+  <div class="meta">Belgium &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/flour.svg" alt=""><span>flour x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/eggs.svg" alt=""><span>eggs x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/dairy.svg" alt=""><span>dairy x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/sugar.svg" alt=""><span>sugar x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/grill.svg" alt=""><span>grill</span></div>
+  <div class="fact">Waffles were cooked over a fire with long-handled irons long before electric waffle makers existed.</div>
+</div>
+<div class="card">
+  <h2>Shepherd&#39;s Pie</h2>
+  <div class="meta">Ireland &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/meat.svg" alt=""><span>meat x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/vegetables.svg" alt=""><span>vegetables x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/flour.svg" alt=""><span>flour x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/oven.svg" alt=""><span>oven</span></div>
+  <div class="fact">It is only shepherd&#39;s pie if it is lamb - with beef it is technically &#39;cottage pie&#39;.</div>
+</div>
+<div class="card">
+  <h2>Full English Breakfast</h2>
+  <div class="meta">England &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/eggs.svg" alt=""><span>eggs x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/meat.svg" alt=""><span>meat x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/mushroom.svg" alt=""><span>mushrooms x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/vegetables.svg" alt=""><span>vegetables x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/pan.svg" alt=""><span>pan</span></div>
+  <div class="fact">The full English is so big that some hotels serve it as both breakfast and lunch.</div>
+</div>
+<div class="card">
+  <h2>Bangers &amp; Mash</h2>
+  <div class="meta">England &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/meat.svg" alt=""><span>meat x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/vegetables.svg" alt=""><span>vegetables x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/pan.svg" alt=""><span>pan</span></div>
+  <div class="fact">The word &#39;bangers&#39; reportedly comes from sausages that popped and sizzled - sometimes exploding - during WWII rationing.</div>
+</div>
+<div class="card">
+  <h2>Sunday Roast</h2>
+  <div class="meta">England &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/meat.svg" alt=""><span>meat x2</span></span>
+    <span class="req"><img src="../ingredient%20cards/vegetables.svg" alt=""><span>vegetables x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/flour.svg" alt=""><span>flour x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/oven.svg" alt=""><span>oven</span></div>
+  <div class="fact">The Sunday roast is a British institution - Yorkshire pudding was originally cooked under the meat, catching the drippings.</div>
+</div>
+<div class="card">
+  <h2>Sticky Toffee Pudding</h2>
+  <div class="meta">England &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/flour.svg" alt=""><span>flour x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/sugar.svg" alt=""><span>sugar x2</span></span>
+    <span class="req"><img src="../ingredient%20cards/dairy.svg" alt=""><span>dairy x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/oven.svg" alt=""><span>oven</span></div>
+  <div class="fact">Despite the name, sticky toffee pudding is a sponge cake - dark and moist thanks to chopped dates.</div>
+</div>
+<div class="card">
+  <h2>Burger</h2>
+  <div class="meta">United States &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/meat.svg" alt=""><span>meat x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/flour.svg" alt=""><span>flour x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/vegetables.svg" alt=""><span>vegetables x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/dairy.svg" alt=""><span>dairy x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/grill.svg" alt=""><span>grill</span></div>
+  <div class="fact">The cheeseburger was not inevitable - one classic claim is that the first was served in Pasadena in the 1920s.</div>
+</div>
+<div class="card">
+  <h2>Hot Dog</h2>
+  <div class="meta">United States &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/meat.svg" alt=""><span>meat x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/flour.svg" alt=""><span>flour x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/vegetables.svg" alt=""><span>vegetables x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/grill.svg" alt=""><span>grill</span></div>
+  <div class="fact">The name &#39;hot dog&#39; reportedly started as a joke about the rumor that sausages contained dog meat.</div>
+</div>
+<div class="card">
+  <h2>Pancakes</h2>
+  <div class="meta">United States &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/flour.svg" alt=""><span>flour x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/eggs.svg" alt=""><span>eggs x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/dairy.svg" alt=""><span>dairy x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/sugar.svg" alt=""><span>sugar x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/pan.svg" alt=""><span>pan</span></div>
+  <div class="fact">Pancakes exist on every continent - ancient Greeks and Romans ate them with honey.</div>
+</div>
+<div class="card">
+  <h2>Mac &amp; Cheese</h2>
+  <div class="meta">United States &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><span>pasta x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/dairy.svg" alt=""><span>dairy x2</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/oven.svg" alt=""><span>oven</span></div>
+  <div class="fact">Thomas Jefferson reportedly served a pasta-and-cheese dish at the White House - mac &amp; cheese is older than the box.</div>
+</div>
+<div class="card">
+  <h2>Clam Chowder</h2>
+  <div class="meta">United States &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/seafood.svg" alt=""><span>seafood x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/vegetables.svg" alt=""><span>vegetables x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/dairy.svg" alt=""><span>dairy x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/flour.svg" alt=""><span>flour x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/pan.svg" alt=""><span>pan</span></div>
+  <div class="fact">Manhattan clam chowder is tomato-based and New England is creamy - and New Englanders argue louder.</div>
+</div>
+<div class="card">
+  <h2>BBQ Ribs</h2>
+  <div class="meta">United States &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/meat.svg" alt=""><span>meat x2</span></span>
+    <span class="req"><img src="../ingredient%20cards/sugar.svg" alt=""><span>sugar x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/spices.svg" alt=""><span>spices x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/grill.svg" alt=""><span>grill</span></div>
+  <div class="fact">Barbecue comes from the Spanish &#39;barbacoa&#39; - a Caribbean word for a wooden grilling frame.</div>
+</div>
+<div class="card">
+  <h2>Cornbread</h2>
+  <div class="meta">United States &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/flour.svg" alt=""><span>flour x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/dairy.svg" alt=""><span>dairy x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/eggs.svg" alt=""><span>eggs x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/oven.svg" alt=""><span>oven</span></div>
+  <div class="fact">Cornbread is older than the United States - Native Americans baked corn in ashes for centuries.</div>
+</div>
+<div class="card">
+  <h2>Cheesecake</h2>
+  <div class="meta">United States &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/flour.svg" alt=""><span>flour x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/dairy.svg" alt=""><span>dairy x2</span></span>
+    <span class="req"><img src="../ingredient%20cards/eggs.svg" alt=""><span>eggs x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/sugar.svg" alt=""><span>sugar x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/oven.svg" alt=""><span>oven</span></div>
+  <div class="fact">Cheesecake is ancient - Greeks made it, and the Romans called it &#39;libum&#39;.</div>
+</div>
+<div class="card">
+  <h2>Smoothie</h2>
+  <div class="meta">United States &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/fruit.svg" alt=""><span>fruits x2</span></span>
+    <span class="req"><img src="../ingredient%20cards/dairy.svg" alt=""><span>dairy x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/blender.svg" alt=""><span>blender</span></div>
+  <div class="fact">The word &#39;smoothie&#39; was a 1930s name for a fruit drink - the modern craze took off in California in the 1960s.</div>
+</div>
+<div class="card">
+  <h2>Guacamole</h2>
+  <div class="meta">Mexico &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/vegetables.svg" alt=""><span>vegetables x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/spices.svg" alt=""><span>spices x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/Salt%20and%20pepper%20shakers.svg" alt=""><span>pepper & salt x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/food_processor.svg" alt=""><span>food processor</span></div>
+  <div class="fact">The name comes from Nahuatl &#39;ahuacamolli&#39; - avocado sauce - and avocados have been eaten in Mexico for millennia.</div>
+</div>
+<div class="card">
+  <h2>Tacos</h2>
+  <div class="meta">Mexico &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/flour.svg" alt=""><span>flour x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/meat.svg" alt=""><span>meat x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/vegetables.svg" alt=""><span>vegetables x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/spices.svg" alt=""><span>spices x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/pan.svg" alt=""><span>pan</span></div>
+  <div class="fact">The word &#39;taco&#39; may come from miners&#39; paper-wrapped explosive charges - or from an old word for a plug. Nobody is sure.</div>
+</div>
+<div class="card">
+  <h2>Nachos</h2>
+  <div class="meta">Mexico &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/flour.svg" alt=""><span>flour x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/dairy.svg" alt=""><span>dairy x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/spices.svg" alt=""><span>spices x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/oven.svg" alt=""><span>oven</span></div>
+  <div class="fact">Nachos were invented in 1943 in Piedras Negras, Mexico - named after the waiter, Nacho.</div>
+</div>
+<div class="card">
+  <h2>Empanadas</h2>
+  <div class="meta">Argentina &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/flour.svg" alt=""><span>flour x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/meat.svg" alt=""><span>meat x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/vegetables.svg" alt=""><span>vegetables x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/pan.svg" alt=""><span>pan</span></div>
+  <div class="fact">Empanada means &#39;wrapped in bread&#39; - and every Latin American country has its own filling.</div>
+</div>
+<div class="card">
+  <h2>Ceviche</h2>
+  <div class="meta">Peru &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/fish.svg" alt=""><span>fish x2</span></span>
+    <span class="req"><img src="../ingredient%20cards/fruit.svg" alt=""><span>fruits x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/spices.svg" alt=""><span>spices x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/knife.svg" alt=""><span>knife</span></div>
+  <div class="fact">Ceviche is &#39;cooked&#39; by lime, not heat - the acid changes the fish protein the same way cooking does.</div>
+</div>
+<div class="card">
+  <h2>Feijoada</h2>
+  <div class="meta">Brazil &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/meat.svg" alt=""><span>meat x2</span></span>
+    <span class="req"><img src="../ingredient%20cards/vegetables.svg" alt=""><span>vegetables x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/pan.svg" alt=""><span>pan</span></div>
+  <div class="fact">Feijoada is Brazil&#39;s national dish - black beans and pork, served with rice and orange slices.</div>
+</div>
+<div class="card">
+  <h2>Poutine</h2>
+  <div class="meta">Canada &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/vegetables.svg" alt=""><span>vegetables x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/dairy.svg" alt=""><span>dairy x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/meat.svg" alt=""><span>meat x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/pan.svg" alt=""><span>pan</span></div>
+  <div class="fact">Poutine appeared in 1950s Quebec - the name is said to be slang for &#39;mess&#39;.</div>
+</div>
+<div class="card">
+  <h2>Buffalo Wings</h2>
+  <div class="meta">United States &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/meat.svg" alt=""><span>meat x2</span></span>
+    <span class="req"><img src="../ingredient%20cards/spices.svg" alt=""><span>spices x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/dairy.svg" alt=""><span>dairy x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/oven.svg" alt=""><span>oven</span></div>
+  <div class="fact">Buffalo wings are named after Buffalo, New York - not the animal.</div>
+</div>
+<div class="card">
+  <h2>Jollof Rice</h2>
+  <div class="meta">Nigeria &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/rice.svg" alt=""><span>rice x2</span></span>
+    <span class="req"><img src="../ingredient%20cards/vegetables.svg" alt=""><span>vegetables x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/spices.svg" alt=""><span>spices x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/pan.svg" alt=""><span>pan</span></div>
+  <div class="fact">Jollof rice comes with a standing argument: Ghana and Nigeria each insist theirs is better.</div>
+</div>
+<div class="card">
+  <h2>Injera</h2>
+  <div class="meta">Ethiopia &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/flour.svg" alt=""><span>flour x2</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/pan.svg" alt=""><span>pan</span></div>
+  <div class="fact">Injera is sour fermented teff flatbread - it doubles as the plate and the fork.</div>
+</div>
+<div class="card">
+  <h2>Tagine</h2>
+  <div class="meta">Morocco &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/meat.svg" alt=""><span>meat x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/vegetables.svg" alt=""><span>vegetables x2</span></span>
+    <span class="req"><img src="../ingredient%20cards/spices.svg" alt=""><span>spices x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/steamer.svg" alt=""><span>steamer</span></div>
+  <div class="fact">A tagine is both the dish and the pot - the cone-shaped lid traps steam so the food cooks in its own juice.</div>
+</div>
+<div class="card">
+  <h2>Hummus</h2>
+  <div class="meta">Lebanon &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/vegetables.svg" alt=""><span>vegetables x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/spices.svg" alt=""><span>spices x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/Salt%20and%20pepper%20shakers.svg" alt=""><span>pepper & salt x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/food_processor.svg" alt=""><span>food processor</span></div>
+  <div class="fact">Hummus means &#39;chickpeas&#39; in Arabic - the full name is hummus bi tahini.</div>
+</div>
+<div class="card">
+  <h2>Falafel</h2>
+  <div class="meta">Middle East &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/vegetables.svg" alt=""><span>vegetables x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/flour.svg" alt=""><span>flour x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/spices.svg" alt=""><span>spices x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/pan.svg" alt=""><span>pan</span></div>
+  <div class="fact">Falafel is fried chickpea (or fava) - Lebanon and Israel both claim to have invented it.</div>
+</div>
+<div class="card">
+  <h2>Shakshuka</h2>
+  <div class="meta">Israel &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/eggs.svg" alt=""><span>eggs x2</span></span>
+    <span class="req"><img src="../ingredient%20cards/vegetables.svg" alt=""><span>vegetables x2</span></span>
+    <span class="req"><img src="../ingredient%20cards/spices.svg" alt=""><span>spices x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/pan.svg" alt=""><span>pan</span></div>
+  <div class="fact">Shakshuka comes from North Africa - the name is Arabic for &#39;a mixture&#39;.</div>
+</div>
+<div class="card">
+  <h2>Couscous</h2>
+  <div class="meta">Morocco &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/flour.svg" alt=""><span>flour x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/vegetables.svg" alt=""><span>vegetables x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/meat.svg" alt=""><span>meat x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/spices.svg" alt=""><span>spices x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/steamer.svg" alt=""><span>steamer</span></div>
+  <div class="fact">Couscous is steamed three times - each pass makes the semolina fluffier.</div>
+</div>
+<div class="card">
+  <h2>Donuts</h2>
+  <div class="meta">United States &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/flour.svg" alt=""><span>flour x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/sugar.svg" alt=""><span>sugar x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/eggs.svg" alt=""><span>eggs x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/dairy.svg" alt=""><span>dairy x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/pan.svg" alt=""><span>pan</span></div>
+  <div class="fact">The donut hole may come from the &#39;dough knot&#39; sailors fried at sea - or from a legend about a captain who hated the soggy middle.</div>
+</div>
+<div class="card">
+  <h2>Cupcake</h2>
+  <div class="meta">United States &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/flour.svg" alt=""><span>flour x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/sugar.svg" alt=""><span>sugar x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/eggs.svg" alt=""><span>eggs x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/dairy.svg" alt=""><span>dairy x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/oven.svg" alt=""><span>oven</span></div>
+  <div class="fact">Cupcakes were named for being baked in cups - small ceramic bowls - before paper liners existed.</div>
+</div>
+<div class="card">
+  <h2>Brownie</h2>
+  <div class="meta">United States &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/flour.svg" alt=""><span>flour x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/sugar.svg" alt=""><span>sugar x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/eggs.svg" alt=""><span>eggs x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/dairy.svg" alt=""><span>dairy x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/oven.svg" alt=""><span>oven</span></div>
+  <div class="fact">One story says the first brownie was a forgotten cake, made in Chicago in the 1890s.</div>
+</div>
+<div class="card">
+  <h2>Milkshake</h2>
+  <div class="meta">United States &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/dairy.svg" alt=""><span>dairy x2</span></span>
+    <span class="req"><img src="../ingredient%20cards/fruit.svg" alt=""><span>fruits x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/sugar.svg" alt=""><span>sugar x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/blender.svg" alt=""><span>blender</span></div>
+  <div class="fact">Milkshakes were once a whiskey-and-egg drink - the ice cream version came later.</div>
+</div>
+<div class="card">
+  <h2>Fruit Salad</h2>
+  <div class="meta">Anywhere &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/fruit.svg" alt=""><span>fruits x2</span></span>
+    <span class="req"><img src="../ingredient%20cards/sugar.svg" alt=""><span>sugar x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/knife.svg" alt=""><span>knife</span></div>
+  <div class="fact">Fruit salads are ancient - Romans served fruit with honey and pepper, and called it a luxury.</div>
+</div>
+<div class="card">
+  <h2>Gazpacho</h2>
+  <div class="meta">Spain &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/vegetables.svg" alt=""><span>vegetables x2</span></span>
+    <span class="req"><img src="../ingredient%20cards/spices.svg" alt=""><span>spices x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/Salt%20and%20pepper%20shakers.svg" alt=""><span>pepper & salt x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/blender.svg" alt=""><span>blender</span></div>
+  <div class="fact">Gazpacho was originally bread, garlic, oil and vinegar - tomatoes only arrived from the Americas.</div>
+</div>
+<div class="card">
+  <h2>Crepes</h2>
+  <div class="meta">France &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/flour.svg" alt=""><span>flour x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/eggs.svg" alt=""><span>eggs x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/dairy.svg" alt=""><span>dairy x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/pan.svg" alt=""><span>pan</span></div>
+  <div class="fact">In Brittany, crepes are so beloved that February 2 - la Chandeleur - is practically a national crepe day.</div>
+</div>
+<div class="card">
+  <h2>Croissant</h2>
+  <div class="meta">France &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/flour.svg" alt=""><span>flour x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/dairy.svg" alt=""><span>dairy x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/sugar.svg" alt=""><span>sugar x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/oven.svg" alt=""><span>oven</span></div>
+  <div class="fact">The croissant is Austrian, not French - legend has it the kipferl shape reached Paris with Marie-Antoinette.</div>
+</div>
+<div class="card">
+  <h2>Baguette</h2>
+  <div class="meta">France &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/flour.svg" alt=""><span>flour x2</span></span>
+    <span class="req"><img src="../ingredient%20cards/Salt%20and%20pepper%20shakers.svg" alt=""><span>pepper & salt x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/oven.svg" alt=""><span>oven</span></div>
+  <div class="fact">One theory for the long thin shape: a loaf that could be broken by hand and shared, no knife needed.</div>
+</div>
+<div class="card">
+  <h2>Churros</h2>
+  <div class="meta">Spain &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/flour.svg" alt=""><span>flour x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/sugar.svg" alt=""><span>sugar x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/eggs.svg" alt=""><span>eggs x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/pan.svg" alt=""><span>pan</span></div>
+  <div class="fact">Churros are piped through a star-shaped nozzle - the ridges help the outside crisp.</div>
+</div>
+<div class="card">
+  <h2>Tortilla Espa&#195;&#177;ola</h2>
+  <div class="meta">Spain &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/eggs.svg" alt=""><span>eggs x2</span></span>
+    <span class="req"><img src="../ingredient%20cards/vegetables.svg" alt=""><span>vegetables x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/pan.svg" alt=""><span>pan</span></div>
+  <div class="fact">The Spanish tortilla is a thick potato omelette - and whether it needs onion is the national argument.</div>
+</div>
+<div class="card">
+  <h2>Gnocchi</h2>
+  <div class="meta">Italy &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/flour.svg" alt=""><span>flour x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/vegetables.svg" alt=""><span>vegetables x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/eggs.svg" alt=""><span>eggs x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/dairy.svg" alt=""><span>dairy x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/pan.svg" alt=""><span>pan</span></div>
+  <div class="fact">Gnocchi means &#39;lumps&#39; - and a light hand matters: too much flour makes them heavy.</div>
+</div>
+<div class="card">
+  <h2>Bruschetta</h2>
+  <div class="meta">Italy &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/flour.svg" alt=""><span>flour x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/vegetables.svg" alt=""><span>vegetables x2</span></span>
+    <span class="req"><img src="../ingredient%20cards/spices.svg" alt=""><span>spices x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/grill.svg" alt=""><span>grill</span></div>
+  <div class="fact">Bruschetta comes from &#39;bruscare&#39; - to toast over coals - and the bread is traditionally rubbed with garlic.</div>
+</div>
+<div class="card">
+  <h2>Sorbet</h2>
+  <div class="meta">Italy &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/fruit.svg" alt=""><span>fruits x2</span></span>
+    <span class="req"><img src="../ingredient%20cards/sugar.svg" alt=""><span>sugar x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/freezer.svg" alt=""><span>freezer</span></div>
+  <div class="fact">Sorbet has no dairy - just fruit, sugar and water - which is why it freezes icier than ice cream.</div>
+</div>
+<div class="card">
+  <h2>Popsicle</h2>
+  <div class="meta">United States &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/fruit.svg" alt=""><span>fruits x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/sugar.svg" alt=""><span>sugar x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/freezer.svg" alt=""><span>freezer</span></div>
+  <div class="fact">The popsicle was invented by an 11-year-old in 1905 - he left a soda stirrer in a glass overnight.</div>
+</div>
+<div class="card">
+  <h2>Devon Cream Tea</h2>
+  <div class="meta">England &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/flour.svg" alt=""><span>flour x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/dairy.svg" alt=""><span>dairy x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/fruit.svg" alt=""><span>fruits x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/oven.svg" alt=""><span>oven</span></div>
+  <div class="fact">Cream tea etiquette is serious in Devon and Cornwall - and they argue about whether cream or jam goes first.</div>
+</div>
+<div class="card">
+  <h2>Scones</h2>
+  <div class="meta">Scotland &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/flour.svg" alt=""><span>flour x2</span></span>
+    <span class="req"><img src="../ingredient%20cards/dairy.svg" alt=""><span>dairy x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/sugar.svg" alt=""><span>sugar x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/oven.svg" alt=""><span>oven</span></div>
+  <div class="fact">Scones were originally baked on a griddle - and the name may come from the Stone of Scone.</div>
+</div>
+<div class="card">
+  <h2>Haggis</h2>
+  <div class="meta">Scotland &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/meat.svg" alt=""><span>meat x2</span></span>
+    <span class="req"><img src="../ingredient%20cards/flour.svg" alt=""><span>flour x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/vegetables.svg" alt=""><span>vegetables x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/pan.svg" alt=""><span>pan</span></div>
+  <div class="fact">Haggis is traditionally cooked in a sheep&#39;s stomach - and Burns Night celebrates it every January 25.</div>
+</div>
+<div class="card">
+  <h2>Black Pudding</h2>
+  <div class="meta">England &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/meat.svg" alt=""><span>meat x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/flour.svg" alt=""><span>flour x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/Salt%20and%20pepper%20shakers.svg" alt=""><span>pepper & salt x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/pan.svg" alt=""><span>pan</span></div>
+  <div class="fact">Black pudding is blood sausage - and it is a breakfast staple in Britain.</div>
+</div>
+<div class="card">
+  <h2>Gyro</h2>
+  <div class="meta">Greece &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/meat.svg" alt=""><span>meat x2</span></span>
+    <span class="req"><img src="../ingredient%20cards/flour.svg" alt=""><span>flour x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/vegetables.svg" alt=""><span>vegetables x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/grill.svg" alt=""><span>grill</span></div>
+  <div class="fact">The word &#39;gyro&#39; means &#39;turn&#39; - the meat spins on a vertical spit.</div>
+</div>
+<div class="card">
+  <h2>Moussaka</h2>
+  <div class="meta">Greece &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/meat.svg" alt=""><span>meat x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/vegetables.svg" alt=""><span>vegetables x2</span></span>
+    <span class="req"><img src="../ingredient%20cards/dairy.svg" alt=""><span>dairy x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/oven.svg" alt=""><span>oven</span></div>
+  <div class="fact">Moussaka is layered like lasagna - but Greeks use eggplant and a thick b&#195;&#169;chamel.</div>
+</div>
+<div class="card">
+  <h2>Pierogi</h2>
+  <div class="meta">Poland &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/flour.svg" alt=""><span>flour x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/vegetables.svg" alt=""><span>vegetables x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/dairy.svg" alt=""><span>dairy x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/pan.svg" alt=""><span>pan</span></div>
+  <div class="fact">Pierogi are dumplings with dozens of fillings - potato and cheese is the most popular in Poland.</div>
+</div>
+<div class="card">
+  <h2>Goulash</h2>
+  <div class="meta">Hungary &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/meat.svg" alt=""><span>meat x2</span></span>
+    <span class="req"><img src="../ingredient%20cards/vegetables.svg" alt=""><span>vegetables x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/spices.svg" alt=""><span>spices x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/pan.svg" alt=""><span>pan</span></div>
+  <div class="fact">Goulash is Hungary&#39;s national dish - the name comes from &#39;guly&#195;&#161;s&#39;, a herdsman.</div>
+</div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cooKINGS - table</title>
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body class="table-page">
+<header class="topbar">
+  <span class="badge" id="code">----</span>
+  <span class="muted" id="modeLabel"></span>
+  <span class="muted" id="serviceLabel"></span>
+  <span class="coins" id="phaseLabel"></span>
+  <button id="sound" class="sound" title="Toggle sound">🔊</button>
+</header>
+<div class="turnprogress"><div id="turnProgress"></div></div>
+
+<main class="tablegrid">
+  <section class="panel">
+    <h2>Join with your phone</h2>
+    <img id="qr" class="qr" alt="QR code to join" width="236" height="236">
+    <div id="joinUrl" class="url"></div>
+    <h3>Chefs</h3>
+    <ul id="players" class="players"></ul>
+
+    <h3>Decks</h3>
+    <div class="decks">
+      <div class="deck"><img src="/static/cardback.svg" alt=""><div><b id="deckCount">0</b><span>draw</span></div></div>
+      <div class="deck"><img src="/static/cardback_order.svg" alt=""><div><b id="orderCount">0</b><span>orders</span></div></div>
+      <div class="deck"><div class="discardcard" id="discardTop">-</div><div><b id="discardCount">0</b><span>discard</span></div></div>
+    </div>
+
+    <button id="start" class="primary" style="width:100%;margin-top:12px" hidden>START THE SERVICE</button>
+  </section>
+
+  <section>
+    <div id="orders" class="orders table-orders"></div>
+  </section>
+
+  <aside class="panel">
+    <h3 style="margin-top:0">Kitchen feed</h3>
+    <ul id="feed" class="feed" style="padding:0"></ul>
+  </aside>
+</main>
+
+<div id="fx"></div>
+<div id="intermission" class="winner intermission" hidden></div>
+<div id="winner" class="winner" hidden></div>
+<script src="/static/art.js"></script>
+<script src="/static/table.js"></script>
+</body>
+</html>

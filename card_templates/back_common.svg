@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="828" height="1123" viewBox="0 0 828 1123">
+  <defs>
+    <pattern id="diamonds" width="90" height="90" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="90" height="90" fill="#3176CA"/>
+      <rect width="45" height="45" fill="#3B82D8"/>
+    </pattern>
+    <clipPath id="cardClip"><rect width="828" height="1123" rx="56"/></clipPath>
+  </defs>
+  <g clip-path="url(#cardClip)">
+    <rect width="828" height="1123" fill="url(#diamonds)"/>
+    <rect x="34" y="34" width="760" height="1055" rx="40" fill="none" stroke="#75D0FF" stroke-width="6"/>
+    <circle cx="414" cy="561" r="215" fill="#1F4F8F"/>
+    <circle cx="414" cy="561" r="215" fill="none" stroke="#75D0FF" stroke-width="6"/>
+    <circle cx="414" cy="561" r="190" fill="none" stroke="#75D0FF" stroke-width="2" stroke-dasharray="8 8"/>
+    <text x="414" y="548" text-anchor="middle" font-family="Martina, 'Segoe UI', sans-serif" font-size="82" fill="#FFFFFF">cooKINGS</text>
+    <text x="414" y="625" text-anchor="middle" font-family="Martina, 'Segoe UI', sans-serif" font-size="32" fill="#75D0FF" letter-spacing="5">THE ROYAL KITCHEN</text>
+  </g>
+  <rect x="6" y="6" width="816" height="1111" rx="52" fill="none" stroke="#292826" stroke-width="12"/>
+</svg>

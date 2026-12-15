@@ -1,0 +1,17 @@
+# Affinity lock / backup files
+*.afdesign~lock~
+~lock.*
+
+# OS junk
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# Build output
+*.exe
+/dist/
+/bin/
+
+# Local temp
+*.tmp
+*.log

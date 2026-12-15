@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>cooKINGS - order cards (playtest)</title>
+<style>
+@page { size: A4 portrait; margin: 6mm; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: 'Segoe UI', system-ui, sans-serif; background: #ddd; }
+.sheet { display: grid; grid-template-columns: repeat(3, 63.5mm); grid-auto-rows: 88.9mm; gap: 3mm; padding: 3mm; justify-content: center; }
+.card { width: 63.5mm; height: 88.9mm; background: linear-gradient(160deg, #3b7fd4, #275f9f); color: #fff; border-radius: 3mm; padding: 3.5mm; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 0 2px #0004; font-family: 'Martina', 'Segoe UI', system-ui, sans-serif; }
+.card h2 { margin: 0; font-size: 6.5mm; line-height: 1; text-transform: uppercase; letter-spacing: .2mm; }
+.meta { font-size: 2.6mm; opacity: .8; margin: 1mm 0 2mm; }
+.reqs { display: flex; flex-wrap: wrap; gap: 1mm; }
+.req { display: inline-flex; align-items: center; gap: 1mm; font-size: 2.9mm; background: #ffffff26; padding: .7mm 1.5mm; border-radius: 2mm; }
+.req img { width: 4.2mm; height: 4.2mm; }
+.equip { display: flex; align-items: center; gap: 1.5mm; font-size: 3.1mm; margin-top: 1.6mm; background: #00000030; border-radius: 2mm; padding: .8mm 1.5mm; align-self: flex-start; }
+.equip img { width: 5.2mm; height: 5.2mm; }
+.fact { margin-top: auto; font-size: 2.8mm; line-height: 1.3; background: #00000026; border-radius: 2mm; padding: 1.6mm; }
+@media print {
+  body { background: none; }
+  .sheet { padding: 0; gap: 2.5mm; }
+  .card { box-shadow: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+</style>
+</head>
+<body>
+<div class="sheet">
+<div class="card">
+  <h2>Sushi</h2>
+  <div class="meta">Japan &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/rice.svg" alt=""><span>rice x2</span></span>
+    <span class="req"><img src="../ingredient%20cards/seafood.svg" alt=""><span>seafood x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/knife.svg" alt=""><span>knife</span></div>
+  <div class="fact">Sushi began as a way to preserve fish in fermented rice - the rice was thrown away and only the fish was eaten.</div>
+</div>
+<div class="card">
+  <h2>Carbonara</h2>
+  <div class="meta">Italy &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><span>pasta x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/meat.svg" alt=""><span>meat x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/dairy.svg" alt=""><span>dairy x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/eggs.svg" alt=""><span>eggs x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/pan.svg" alt=""><span>pan</span></div>
+  <div class="fact">Carbonara is said to have been born in Rome after WWII, inspired by American soldiers&#39; bacon and eggs.</div>
+</div>
+<div class="card">
+  <h2>Tomato Soup</h2>
+  <div class="meta">United States &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/vegetables.svg" alt=""><span>vegetables x2</span></span>
+    <span class="req"><img src="../ingredient%20cards/dairy.svg" alt=""><span>dairy x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/blender.svg" alt=""><span>blender</span></div>
+  <div class="fact">Pop artist Andy Warhol reportedly ate tomato soup for lunch almost every day for 20 years straight.</div>
+</div>
+<div class="card">
+  <h2>Paella</h2>
+  <div class="meta">Spain &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/rice.svg" alt=""><span>rice x2</span></span>
+    <span class="req"><img src="../ingredient%20cards/seafood.svg" alt=""><span>seafood x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/vegetables.svg" alt=""><span>vegetables x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/pan.svg" alt=""><span>pan</span></div>
+  <div class="fact">Paella is named after the pan it is cooked in - &#39;paella&#39; is the Valencian word for frying pan.</div>
+</div>
+<div class="card">
+  <h2>Omelette</h2>
+  <div class="meta">France &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/eggs.svg" alt=""><span>eggs x2</span></span>
+    <span class="req"><img src="../ingredient%20cards/dairy.svg" alt=""><span>dairy x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/vegetables.svg" alt=""><span>vegetables x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/pan.svg" alt=""><span>pan</span></div>
+  <div class="fact">A French omelette is rolled, not folded - the folded version is the American diner style.</div>
+</div>
+<div class="card">
+  <h2>Ramen</h2>
+  <div class="meta">Japan &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><span>pasta x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/meat.svg" alt=""><span>meat x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/vegetables.svg" alt=""><span>vegetables x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/eggs.svg" alt=""><span>eggs x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/steamer.svg" alt=""><span>steamer</span></div>
+  <div class="fact">Instant ramen topped a Japanese poll of the best inventions of the 20th century - beating karaoke and the Walkman.</div>
+</div>
+<div class="card">
+  <h2>Salmon Sashimi</h2>
+  <div class="meta">Japan &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/fish.svg" alt=""><span>fish x2</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/knife.svg" alt=""><span>knife</span></div>
+  <div class="fact">Sashimi is just the fish - no rice. Sushi chefs say the rice is the hard part, not the fish.</div>
+</div>
+<div class="card">
+  <h2>Mushroom Risotto</h2>
+  <div class="meta">Italy &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/rice.svg" alt=""><span>rice x2</span></span>
+    <span class="req"><img src="../ingredient%20cards/mushroom.svg" alt=""><span>mushrooms x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/dairy.svg" alt=""><span>dairy x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/pan.svg" alt=""><span>pan</span></div>
+  <div class="fact">Risotto is stirred constantly on purpose: the rice releases starch, and that makes it creamy - no cream needed.</div>
+</div>
+<div class="card">
+  <h2>French Toast</h2>
+  <div class="meta">France &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/flour.svg" alt=""><span>flour x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/eggs.svg" alt=""><span>eggs x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/dairy.svg" alt=""><span>dairy x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/sugar.svg" alt=""><span>sugar x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/pan.svg" alt=""><span>pan</span></div>
+  <div class="fact">Despite the name, French toast is ancient - Romans ate it, and it was originally a way to use stale bread.</div>
+</div>
+<div class="card">
+  <h2>Egg Fried Rice</h2>
+  <div class="meta">China &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/rice.svg" alt=""><span>rice x2</span></span>
+    <span class="req"><img src="../ingredient%20cards/eggs.svg" alt=""><span>eggs x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/vegetables.svg" alt=""><span>vegetables x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/pan.svg" alt=""><span>pan</span></div>
+  <div class="fact">Fried rice was a leftover dish: day-old rice is drier, so it fries instead of steaming into mush.</div>
+</div>
+<div class="card">
+  <h2>Mushroom Soup</h2>
+  <div class="meta">France &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/mushroom.svg" alt=""><span>mushrooms x2</span></span>
+    <span class="req"><img src="../ingredient%20cards/dairy.svg" alt=""><span>dairy x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/flour.svg" alt=""><span>flour x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/blender.svg" alt=""><span>blender</span></div>
+  <div class="fact">On the tree of life, mushrooms are closer to animals than to plants.</div>
+</div>
+<div class="card">
+  <h2>Pizza Margherita</h2>
+  <div class="meta">Italy &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/flour.svg" alt=""><span>flour x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/dairy.svg" alt=""><span>dairy x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/vegetables.svg" alt=""><span>vegetables x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/oven.svg" alt=""><span>oven</span></div>
+  <div class="fact">Legend says the Margherita was named for Queen Margherita in 1889 - tomato, mozzarella and basil matching the Italian flag.</div>
+</div>
+<div class="card">
+  <h2>Macarons</h2>
+  <div class="meta">France &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/flour.svg" alt=""><span>flour x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/sugar.svg" alt=""><span>sugar x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/eggs.svg" alt=""><span>eggs x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/dairy.svg" alt=""><span>dairy x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/oven.svg" alt=""><span>oven</span></div>
+  <div class="fact">Macarons are so sensitive to humidity that pastry chefs say a rainy day can ruin a whole batch.</div>
+</div>
+<div class="card">
+  <h2>Chocolate Cake</h2>
+  <div class="meta">United States &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/flour.svg" alt=""><span>flour x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/sugar.svg" alt=""><span>sugar x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/eggs.svg" alt=""><span>eggs x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/dairy.svg" alt=""><span>dairy x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/oven.svg" alt=""><span>oven</span></div>
+  <div class="fact">Chocolate was a drink for centuries before anyone thought to bake it into a cake.</div>
+</div>
+<div class="card">
+  <h2>Apple Pie</h2>
+  <div class="meta">England &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/fruit.svg" alt=""><span>fruits x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/flour.svg" alt=""><span>flour x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/sugar.svg" alt=""><span>sugar x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/oven.svg" alt=""><span>oven</span></div>
+  <div class="fact">Apple pie is English, not American - &#39;as American as apple pie&#39; only took off around WWII.</div>
+</div>
+<div class="card">
+  <h2>Grilled Cheese</h2>
+  <div class="meta">United States &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/flour.svg" alt=""><span>flour x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/dairy.svg" alt=""><span>dairy x2</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/grill.svg" alt=""><span>grill</span></div>
+  <div class="fact">The sandwich is named after the Earl of Sandwich, who reportedly wanted meat between bread so he could keep playing cards.</div>
+</div>
+<div class="card">
+  <h2>Ice Cream</h2>
+  <div class="meta">United States &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/dairy.svg" alt=""><span>dairy x2</span></span>
+    <span class="req"><img src="../ingredient%20cards/sugar.svg" alt=""><span>sugar x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/eggs.svg" alt=""><span>eggs x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/freezer.svg" alt=""><span>freezer</span></div>
+  <div class="fact">George Washington reportedly spent about $200 on ice cream in 1790 - a small fortune at the time.</div>
+</div>
+<div class="card">
+  <h2>Tiramisu</h2>
+  <div class="meta">Italy &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/eggs.svg" alt=""><span>eggs x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/dairy.svg" alt=""><span>dairy x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/sugar.svg" alt=""><span>sugar x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/flour.svg" alt=""><span>flour x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/freezer.svg" alt=""><span>freezer</span></div>
+  <div class="fact">Tiramisu means &#39;pick me up&#39; in Italian - and it was supposedly invented in Treviso in the 1960s-70s.</div>
+</div>
+<div class="card">
+  <h2>Pesto</h2>
+  <div class="meta">Italy &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/vegetables.svg" alt=""><span>vegetables x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/dairy.svg" alt=""><span>dairy x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/spices.svg" alt=""><span>spices x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/food_processor.svg" alt=""><span>food processor</span></div>
+  <div class="fact">Pesto comes from &#39;pestare&#39; - to pound. Traditionally it is made in a mortar, not a food processor.</div>
+</div>
+<div class="card">
+  <h2>Fish &amp; Chips</h2>
+  <div class="meta">England &middot; 90s</div>
+  <div class="reqs">
+    <span class="req"><img src="../ingredient%20cards/fish.svg" alt=""><span>fish x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/vegetables.svg" alt=""><span>vegetables x1</span></span>
+    <span class="req"><img src="../ingredient%20cards/flour.svg" alt=""><span>flour x1</span></span>
+  </div>
+  <div class="equip"><img src="../equipment%20cards/pan.svg" alt=""><span>pan</span></div>
+  <div class="fact">Fish and chips were reportedly exempt from rationing in WWII Britain - comfort food was a national priority.</div>
+</div>
+
+</div>
+</body>
+</html>

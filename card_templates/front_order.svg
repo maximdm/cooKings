@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="828" height="1123" viewBox="0 0 828 1123">
+  <defs>
+    <clipPath id="cardClip"><rect width="828" height="1123" rx="56"/></clipPath>
+  </defs>
+  <g clip-path="url(#cardClip)">
+    <rect width="828" height="1123" fill="#F4EFE4"/>
+    <path d="M0 0h828v230c-180 60-648 60-828 0z" fill="#3176CA"/>
+    <text x="414" y="150" text-anchor="middle" font-family="Martina, 'Segoe UI', sans-serif" font-size="88" fill="#FFFFFF">ORDER</text>
+    <text x="414" y="330" text-anchor="middle" font-family="Martina, 'Segoe UI', sans-serif" font-size="66" fill="#292826">DISH NAME</text>
+    <rect x="74" y="380" width="680" height="230" rx="24" fill="#FFFFFF" stroke="#D8CFBC" stroke-width="3" stroke-dasharray="12 10"/>
+    <text x="414" y="500" text-anchor="middle" font-family="Martina, 'Segoe UI', sans-serif" font-size="36" fill="#A8A090">QUIRKY FACT ABOUT</text>
+    <text x="414" y="548" text-anchor="middle" font-family="Martina, 'Segoe UI', sans-serif" font-size="36" fill="#A8A090">THE DISH GOES HERE</text>
+    <text x="94" y="690" font-family="Martina, 'Segoe UI', sans-serif" font-size="34" fill="#292826">INGREDIENTS</text>
+    <g fill="#FFFFFF" stroke="#3176CA" stroke-width="4" stroke-dasharray="10 8">
+      <circle cx="140" cy="790" r="52"/>
+      <circle cx="280" cy="790" r="52"/>
+      <circle cx="420" cy="790" r="52"/>
+      <circle cx="560" cy="790" r="52"/>
+      <circle cx="700" cy="790" r="52"/>
+    </g>
+    <text x="94" y="920" font-family="Martina, 'Segoe UI', sans-serif" font-size="34" fill="#292826">EQUIPMENT</text>
+    <circle cx="190" cy="1000" r="56" fill="#FFFFFF" stroke="#3176CA" stroke-width="4" stroke-dasharray="10 8"/>
+    <rect x="560" y="952" width="194" height="76" rx="38" fill="#3176CA"/>
+    <text x="657" y="1004" text-anchor="middle" font-family="Martina, 'Segoe UI', sans-serif" font-size="42" fill="#FFFFFF">90 s</text>
+  </g>
+  <rect x="6" y="6" width="816" height="1111" rx="52" fill="none" stroke="#292826" stroke-width="12"/>
+</svg>

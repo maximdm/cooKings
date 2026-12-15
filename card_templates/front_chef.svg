@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="828" height="1123" viewBox="0 0 828 1123">
+  <defs>
+    <clipPath id="cardClip"><rect width="828" height="1123" rx="56"/></clipPath>
+  </defs>
+  <g clip-path="url(#cardClip)">
+    <rect width="828" height="1123" fill="#CA3131"/>
+    <path d="M0 0h828v260c-180 70-648 70-828 0z" fill="#F5B942"/>
+    <circle cx="70" cy="306" r="10" fill="#F5B942" opacity=".5"/>
+    <circle cx="758" cy="306" r="10" fill="#F5B942" opacity=".5"/>
+    <text x="414" y="170" text-anchor="middle" font-family="Martina, 'Segoe UI', sans-serif" font-size="92" fill="#5A1F28">CHEF</text>
+    <circle cx="414" cy="600" r="230" fill="#FFFFFF"/>
+    <circle cx="414" cy="600" r="230" fill="none" stroke="#F5B942" stroke-width="6" stroke-dasharray="16 12"/>
+    <text x="414" y="614" text-anchor="middle" font-family="Martina, 'Segoe UI', sans-serif" font-size="42" fill="#D9A0A0">CHEF ART</text>
+    <rect x="94" y="880" width="640" height="140" rx="28" fill="#FFFFFF"/>
+    <text x="414" y="974" text-anchor="middle" font-family="Martina, 'Segoe UI', sans-serif" font-size="60" fill="#CA3131">KING CHEF</text>
+    <text x="414" y="1064" text-anchor="middle" font-family="Martina, 'Segoe UI', sans-serif" font-size="30" fill="#F5B942">cooKINGS</text>
+  </g>
+  <rect x="6" y="6" width="816" height="1111" rx="52" fill="none" stroke="#292826" stroke-width="12"/>
+</svg>

@@ -1,0 +1,543 @@
+{
+  "version": "2.0.0",
+  "cards": [
+    { "id": "CK-ING-001", "type": "ingredient", "name": "Dairy", "category": "dairy", "copies": 20, "art": "ingredient cards/dairy.svg" },
+    { "id": "CK-ING-002", "type": "ingredient", "name": "Vegetables", "category": "vegetables", "copies": 20, "art": "ingredient cards/vegetables.svg" },
+    { "id": "CK-ING-003", "type": "ingredient", "name": "Meat", "category": "meat", "copies": 20, "art": "ingredient cards/meat.svg" },
+    { "id": "CK-ING-004", "type": "ingredient", "name": "Fish", "category": "fish", "copies": 20, "art": "ingredient cards/fish.svg" },
+    { "id": "CK-ING-005", "type": "ingredient", "name": "Fruits", "category": "fruits", "copies": 10, "art": "ingredient cards/fruit.svg" },
+    { "id": "CK-ING-006", "type": "ingredient", "name": "Eggs", "category": "eggs", "copies": 10, "art": "ingredient cards/eggs.svg" },
+    { "id": "CK-ING-007", "type": "ingredient", "name": "Flour", "category": "flour", "copies": 10, "art": "ingredient cards/flour.svg" },
+    { "id": "CK-ING-008", "type": "ingredient", "name": "Sugar", "category": "sugar", "copies": 10, "art": "ingredient cards/sugar.svg" },
+    { "id": "CK-ING-009", "type": "ingredient", "name": "Mushrooms", "category": "mushrooms", "copies": 10, "art": "ingredient cards/mushroom.svg" },
+    { "id": "CK-ING-010", "type": "ingredient", "name": "Seafood", "category": "seafood", "copies": 10, "art": "ingredient cards/seafood.svg" },
+    { "id": "CK-ING-011", "type": "ingredient", "name": "Rice", "category": "rice", "copies": 10, "art": "ingredient cards/rice.svg" },
+    { "id": "CK-ING-012", "type": "ingredient", "name": "Pasta", "category": "pasta", "copies": 10 },
+    { "id": "CK-ING-013", "type": "ingredient", "name": "Pepper & salt", "category": "pepper_salt", "copies": 10, "art": "ingredient cards/Salt and pepper shakers.svg" },
+    { "id": "CK-ING-014", "type": "ingredient", "name": "Spices", "category": "spices", "copies": 10, "art": "ingredient cards/spices.svg" },
+
+    { "id": "CK-EQP-001", "type": "equipment", "name": "Knife", "kind": "knife", "value": 1, "copies": 10, "art": "equipment cards/knife.svg" },
+    { "id": "CK-EQP-002", "type": "equipment", "name": "Oven", "kind": "oven", "value": 1, "copies": 10, "art": "equipment cards/oven.svg" },
+    { "id": "CK-EQP-003", "type": "equipment", "name": "Pan", "kind": "pan", "value": 1, "copies": 10, "art": "equipment cards/pan.svg" },
+    { "id": "CK-EQP-004", "type": "equipment", "name": "Steamer", "kind": "steamer", "value": 1, "copies": 10, "art": "equipment cards/steamer.svg" },
+    { "id": "CK-EQP-005", "type": "equipment", "name": "Blender", "kind": "blender", "value": 2, "copies": 5, "art": "equipment cards/blender.svg" },
+    { "id": "CK-EQP-006", "type": "equipment", "name": "Food processor", "kind": "food_processor", "value": 2, "copies": 5, "art": "equipment cards/food_processor.svg" },
+    { "id": "CK-EQP-007", "type": "equipment", "name": "Grill", "kind": "grill", "value": 2, "copies": 5, "art": "equipment cards/grill.svg" },
+    { "id": "CK-EQP-008", "type": "equipment", "name": "Freezer", "kind": "freezer", "value": 2, "copies": 5, "art": "equipment cards/freezer.svg" },
+
+    { "id": "CK-SPC-001", "type": "special", "name": "Freeze", "effect": "freeze", "copies": 10, "art": "special cards/freeze_turn.svg" },
+    { "id": "CK-SPC-002", "type": "special", "name": "Swap turn", "effect": "swap_turn", "copies": 10, "art": "special cards/swap turn.svg" },
+    { "id": "CK-SPC-003", "type": "special", "name": "Change hands", "effect": "change_hands", "copies": 10, "art": "special cards/change hands of cards.svg" },
+    { "id": "CK-SPC-004", "type": "special", "name": "-1 card", "effect": "minus_one_card", "copies": 5, "art": "special cards/minus1.svg" },
+    { "id": "CK-SPC-005", "type": "special", "name": "+1 card", "effect": "plus_one_card", "copies": 5, "art": "special cards/plus1.svg" },
+    { "id": "CK-SPC-006", "type": "special", "name": "Rotate hourglass", "effect": "rotate_hourglass", "copies": 5, "art": "special cards/rotate hourglass.svg" },
+    { "id": "CK-SPC-007", "type": "special", "name": "Destroy equipment", "effect": "destroy_equipment", "copies": 5, "art": "special cards/destroy equipment.svg" },
+    { "id": "CK-SPC-008", "type": "special", "name": "Throw ingredient", "effect": "throw_ingredient", "copies": 5, "art": "special cards/throw one ingredient.svg" },
+    { "id": "CK-SPC-009", "type": "special", "name": "Burn kitchen", "effect": "burn_kitchen", "copies": 5, "art": "special cards/burn kitchen.svg" },
+
+    { "id": "CK-CHF-001", "type": "chef", "name": "King Chef", "role": "king", "copies": 8, "art": "cards_examples/chef_card_front_kuku.svg" },
+    { "id": "CK-CHF-009", "type": "chef", "name": "Cu'cu'cu", "role": "saboteur", "copies": 2, "art": "cards_examples/chef_card_front_cucucu.svg" }
+  ],
+  "recipes": [
+    {
+      "id": "CK-ORD-001", "name": "Sushi", "cuisine": "Japan",
+      "fact": "Sushi began as a way to preserve fish in fermented rice - the rice was thrown away and only the fish was eaten.",
+      "ingredients": { "rice": 2, "seafood": 1 }, "equipment": "knife", "difficulty": "easy"
+    },
+    {
+      "id": "CK-ORD-002", "name": "Carbonara", "cuisine": "Italy",
+      "fact": "Carbonara is said to have been born in Rome after WWII, inspired by American soldiers' bacon and eggs.",
+      "ingredients": { "pasta": 1, "meat": 1, "dairy": 1, "eggs": 1 }, "equipment": "pan", "difficulty": "medium"
+    },
+    {
+      "id": "CK-ORD-003", "name": "Tomato Soup", "cuisine": "United States",
+      "fact": "Pop artist Andy Warhol reportedly ate tomato soup for lunch almost every day for 20 years straight.",
+      "ingredients": { "vegetables": 2, "dairy": 1 }, "equipment": "blender", "difficulty": "easy"
+    },
+    {
+      "id": "CK-ORD-004", "name": "Paella", "cuisine": "Spain",
+      "fact": "Paella is named after the pan it is cooked in - 'paella' is the Valencian word for frying pan.",
+      "ingredients": { "rice": 2, "seafood": 1, "vegetables": 1 }, "equipment": "pan", "equipmentAlt": "grill", "difficulty": "medium"
+    },
+    {
+      "id": "CK-ORD-005", "name": "Omelette", "cuisine": "France",
+      "fact": "A French omelette is rolled, not folded - the folded version is the American diner style.",
+      "ingredients": { "eggs": 2, "dairy": 1, "vegetables": 1 }, "equipment": "pan", "difficulty": "medium"
+    },
+    {
+      "id": "CK-ORD-006", "name": "Ramen", "cuisine": "Japan",
+      "fact": "Instant ramen topped a Japanese poll of the best inventions of the 20th century - beating karaoke and the Walkman.",
+      "ingredients": { "pasta": 1, "meat": 1, "vegetables": 1, "eggs": 1 }, "equipment": "steamer", "difficulty": "medium"
+    },
+    {
+      "id": "CK-ORD-007", "name": "Salmon Sashimi", "cuisine": "Japan",
+      "fact": "Sashimi is just the fish - no rice. Sushi chefs say the rice is the hard part, not the fish.",
+      "ingredients": { "fish": 2 }, "equipment": "knife", "difficulty": "easy"
+    },
+    {
+      "id": "CK-ORD-008", "name": "Mushroom Risotto", "cuisine": "Italy",
+      "fact": "Risotto is stirred constantly on purpose: the rice releases starch, and that makes it creamy - no cream needed.",
+      "ingredients": { "rice": 2, "mushrooms": 1, "dairy": 1 }, "equipment": "pan", "difficulty": "medium"
+    },
+    {
+      "id": "CK-ORD-009", "name": "French Toast", "cuisine": "France",
+      "fact": "Despite the name, French toast is ancient - Romans ate it, and it was originally a way to use stale bread.",
+      "ingredients": { "flour": 1, "eggs": 1, "dairy": 1, "sugar": 1 }, "equipment": "pan", "equipmentAlt": "oven", "difficulty": "medium"
+    },
+    {
+      "id": "CK-ORD-010", "name": "Egg Fried Rice", "cuisine": "China",
+      "fact": "Fried rice was a leftover dish: day-old rice is drier, so it fries instead of steaming into mush.",
+      "ingredients": { "rice": 2, "eggs": 1, "vegetables": 1 }, "equipment": "pan", "difficulty": "medium"
+    },
+    {
+      "id": "CK-ORD-011", "name": "Mushroom Soup", "cuisine": "France",
+      "fact": "On the tree of life, mushrooms are closer to animals than to plants.",
+      "ingredients": { "mushrooms": 2, "dairy": 1, "flour": 1 }, "equipment": "blender", "difficulty": "medium"
+    },
+    {
+      "id": "CK-ORD-012", "name": "Pizza Margherita", "cuisine": "Italy",
+      "fact": "Legend says the Margherita was named for Queen Margherita in 1889 - tomato, mozzarella and basil matching the Italian flag.",
+      "ingredients": { "flour": 1, "dairy": 1, "vegetables": 1 }, "equipment": "oven", "difficulty": "easy"
+    },
+    {
+      "id": "CK-ORD-013", "name": "Macarons", "cuisine": "France",
+      "fact": "Macarons are so sensitive to humidity that pastry chefs say a rainy day can ruin a whole batch.",
+      "ingredients": { "flour": 1, "sugar": 1, "eggs": 1, "dairy": 1 }, "equipment": "oven", "difficulty": "medium"
+    },
+    {
+      "id": "CK-ORD-014", "name": "Chocolate Cake", "cuisine": "United States",
+      "fact": "Chocolate was a drink for centuries before anyone thought to bake it into a cake.",
+      "ingredients": { "flour": 1, "sugar": 1, "eggs": 1, "dairy": 1 }, "equipment": "oven", "difficulty": "medium"
+    },
+    {
+      "id": "CK-ORD-015", "name": "Apple Pie", "cuisine": "England",
+      "fact": "Apple pie is English, not American - 'as American as apple pie' only took off around WWII.",
+      "ingredients": { "fruits": 1, "flour": 1, "sugar": 1 }, "equipment": "oven", "difficulty": "easy"
+    },
+    {
+      "id": "CK-ORD-016", "name": "Grilled Cheese", "cuisine": "United States",
+      "fact": "The sandwich is named after the Earl of Sandwich, who reportedly wanted meat between bread so he could keep playing cards.",
+      "ingredients": { "flour": 1, "dairy": 2 }, "equipment": "grill", "difficulty": "easy"
+    },
+    {
+      "id": "CK-ORD-017", "name": "Ice Cream", "cuisine": "United States",
+      "fact": "George Washington reportedly spent about $200 on ice cream in 1790 - a small fortune at the time.",
+      "ingredients": { "dairy": 2, "sugar": 1, "eggs": 1 }, "equipment": "freezer", "difficulty": "medium"
+    },
+    {
+      "id": "CK-ORD-018", "name": "Tiramisu", "cuisine": "Italy",
+      "fact": "Tiramisu means 'pick me up' in Italian - and it was supposedly invented in Treviso in the 1960s-70s.",
+      "ingredients": { "eggs": 1, "dairy": 1, "sugar": 1, "flour": 1 }, "equipment": "freezer", "difficulty": "medium"
+    },
+    {
+      "id": "CK-ORD-019", "name": "Pesto", "cuisine": "Italy",
+      "fact": "Pesto comes from 'pestare' - to pound. Traditionally it is made in a mortar, not a food processor.",
+      "ingredients": { "vegetables": 1, "dairy": 1, "spices": 1 }, "equipment": "food_processor", "equipmentAlt": "blender", "difficulty": "easy"
+    },
+    {
+      "id": "CK-ORD-020", "name": "Fish & Chips", "cuisine": "England",
+      "fact": "Fish and chips were reportedly exempt from rationing in WWII Britain - comfort food was a national priority.",
+      "ingredients": { "fish": 1, "vegetables": 1, "flour": 1 }, "equipment": "pan", "difficulty": "easy"
+    },
+    {
+      "id": "CK-ORD-021", "name": "Lasagna", "cuisine": "Italy",
+      "fact": "The oldest known lasagna recipe is from 14th-century Naples - and it had no tomato, since tomatoes were unknown in Europe.",
+      "ingredients": { "pasta": 2, "meat": 1, "dairy": 1 }, "equipment": "oven", "difficulty": "medium"
+    },
+    {
+      "id": "CK-ORD-022", "name": "Dumplings", "cuisine": "China",
+      "fact": "In northern China dumplings are shaped like ancient gold ingots - eating them at New Year is said to bring wealth.",
+      "ingredients": { "flour": 1, "meat": 1, "vegetables": 1 }, "equipment": "steamer", "difficulty": "easy"
+    },
+    {
+      "id": "CK-ORD-023", "name": "Pho", "cuisine": "Vietnam",
+      "fact": "Pho is a breakfast food in Vietnam - a hot bowl of broth at 7 am is completely normal.",
+      "ingredients": { "rice": 1, "meat": 1, "vegetables": 1, "spices": 1 }, "equipment": "steamer", "difficulty": "medium"
+    },
+    {
+      "id": "CK-ORD-024", "name": "Pad Thai", "cuisine": "Thailand",
+      "fact": "Thailand's government promoted pad thai nationally in the 1940s to encourage noodles and cut rice consumption.",
+      "ingredients": { "rice": 1, "eggs": 1, "vegetables": 1, "spices": 1 }, "equipment": "pan", "difficulty": "medium"
+    },
+    {
+      "id": "CK-ORD-025", "name": "Mango Sticky Rice", "cuisine": "Thailand",
+      "fact": "Sticky rice is steamed, never boiled - the grains absorb water without releasing their starch.",
+      "ingredients": { "rice": 2, "fruits": 1, "sugar": 1 }, "equipment": "steamer", "difficulty": "medium"
+    },
+    {
+      "id": "CK-ORD-026", "name": "Tempura", "cuisine": "Japan",
+      "fact": "Tempura came to Japan with Portuguese traders in the 16th century - the name is thought to relate to 'tempora', a fasting period.",
+      "ingredients": { "vegetables": 1, "fish": 1, "flour": 1 }, "equipment": "pan", "difficulty": "easy"
+    },
+    {
+      "id": "CK-ORD-027", "name": "Miso Soup", "cuisine": "Japan",
+      "fact": "Miso is fermented soybean paste - some of it is aged for years, like wine.",
+      "ingredients": { "mushrooms": 1, "vegetables": 1, "spices": 1 }, "equipment": "pan", "difficulty": "easy"
+    },
+    {
+      "id": "CK-ORD-028", "name": "Kung Pao Chicken", "cuisine": "China",
+      "fact": "Kung Pao is named after Ding Baozhen, a Qing dynasty official nicknamed Kung Pao.",
+      "ingredients": { "meat": 2, "spices": 1, "vegetables": 1 }, "equipment": "pan", "difficulty": "medium"
+    },
+    {
+      "id": "CK-ORD-029", "name": "Peking Duck", "cuisine": "China",
+      "fact": "Peking duck is roasted until the skin is glass-crisp - the skin is often served separately, dipped in sugar.",
+      "ingredients": { "meat": 2, "spices": 1, "sugar": 1 }, "equipment": "oven", "difficulty": "hard"
+    },
+    {
+      "id": "CK-ORD-030", "name": "Butter Chicken", "cuisine": "India",
+      "fact": "Butter chicken was reportedly invented by accident in 1950s Delhi, from leftover tandoori chicken in a tomato-butter sauce.",
+      "ingredients": { "meat": 2, "dairy": 1, "spices": 1 }, "equipment": "pan", "equipmentAlt": "oven", "difficulty": "medium"
+    },
+    {
+      "id": "CK-ORD-031", "name": "Naan", "cuisine": "India",
+      "fact": "Naan is stuck to the inside wall of a tandoor clay oven - gravity does the flipping.",
+      "ingredients": { "flour": 2, "dairy": 1 }, "equipment": "oven", "difficulty": "easy"
+    },
+    {
+      "id": "CK-ORD-032", "name": "Biryani", "cuisine": "India",
+      "fact": "Biryani comes from the Persian word 'birian' - fried before cooking - and every region insists its version is the best.",
+      "ingredients": { "rice": 2, "meat": 1, "spices": 1 }, "equipment": "pan", "equipmentAlt": "oven", "difficulty": "medium"
+    },
+    {
+      "id": "CK-ORD-033", "name": "Tikka Masala", "cuisine": "India",
+      "fact": "Chicken tikka masala is often called Britain's national dish - and Scotland and India both claim to have invented it.",
+      "ingredients": { "meat": 1, "dairy": 1, "spices": 1, "vegetables": 1 }, "equipment": "grill", "difficulty": "medium"
+    },
+    {
+      "id": "CK-ORD-034", "name": "Samosa", "cuisine": "India",
+      "fact": "Samosas traveled the Silk Road - the word comes from the Persian 'sanbosag'.",
+      "ingredients": { "flour": 1, "vegetables": 1, "spices": 1 }, "equipment": "pan", "equipmentAlt": "oven", "difficulty": "easy"
+    },
+    {
+      "id": "CK-ORD-035", "name": "Dal", "cuisine": "India",
+      "fact": "Lentils have been eaten in the Indian subcontinent for thousands of years - dal may be one of the oldest cooked dishes on Earth.",
+      "ingredients": { "vegetables": 2, "spices": 1 }, "equipment": "pan", "difficulty": "easy"
+    },
+    {
+      "id": "CK-ORD-036", "name": "Yakitori", "cuisine": "Japan",
+      "fact": "Yakitori means 'grilled bird' - and in Japan even the skin and cartilage are fair game.",
+      "ingredients": { "meat": 2, "spices": 1 }, "equipment": "grill", "difficulty": "easy"
+    },
+    {
+      "id": "CK-ORD-037", "name": "Onigiri", "cuisine": "Japan",
+      "fact": "Onigiri predates cutlery - rice balls have been found at Japanese sites over a thousand years old.",
+      "ingredients": { "rice": 2, "fish": 1 }, "equipment": "knife", "difficulty": "easy"
+    },
+    {
+      "id": "CK-ORD-038", "name": "Bibimbap", "cuisine": "South Korea",
+      "fact": "Bibimbap means 'mixed rice' - the stone bowl version keeps it sizzling at the table.",
+      "ingredients": { "rice": 2, "vegetables": 1, "eggs": 1, "meat": 1 }, "equipment": "pan", "equipmentAlt": "grill", "difficulty": "medium"
+    },
+    {
+      "id": "CK-ORD-039", "name": "Korean BBQ", "cuisine": "South Korea",
+      "fact": "Korean barbecue is a social event: the meat is grilled at the table and wrapped in lettuce by whoever eats it.",
+      "ingredients": { "meat": 2, "vegetables": 1, "spices": 1 }, "equipment": "grill", "difficulty": "medium"
+    },
+    {
+      "id": "CK-ORD-040", "name": "Spring Rolls", "cuisine": "China",
+      "fact": "Spring rolls are eaten for Lunar New Year - the golden shape is said to look like gold bars.",
+      "ingredients": { "flour": 1, "vegetables": 1, "seafood": 1 }, "equipment": "pan", "difficulty": "easy"
+    },
+    {
+      "id": "CK-ORD-041", "name": "Ratatouille", "cuisine": "France",
+      "fact": "Ratatouille is from Nice - the movie made it famous, but the dish is much older than cinema.",
+      "ingredients": { "vegetables": 3 }, "equipment": "oven", "difficulty": "easy"
+    },
+    {
+      "id": "CK-ORD-042", "name": "Bouillabaisse", "cuisine": "France",
+      "fact": "Bouillabaisse started as Marseille fishermen's soup, made from the fish they could not sell.",
+      "ingredients": { "fish": 2, "vegetables": 1, "spices": 1 }, "equipment": "pan", "equipmentAlt": "steamer", "difficulty": "medium"
+    },
+    {
+      "id": "CK-ORD-043", "name": "Quiche", "cuisine": "France",
+      "fact": "Quiche comes from the German 'Kuchen' (cake) - the Lorraine version with bacon is the most famous.",
+      "ingredients": { "flour": 1, "eggs": 2, "dairy": 1 }, "equipment": "oven", "difficulty": "medium"
+    },
+    {
+      "id": "CK-ORD-044", "name": "Fondue", "cuisine": "Switzerland",
+      "fact": "Fondue was a way to use hard cheese and stale bread - now it is a national dish.",
+      "ingredients": { "dairy": 2, "flour": 1 }, "equipment": "pan", "difficulty": "easy"
+    },
+    {
+      "id": "CK-ORD-045", "name": "Raclette", "cuisine": "Switzerland",
+      "fact": "Raclette is named after 'racler' - to scrape - because the melted cheese is scraped off the wheel.",
+      "ingredients": { "dairy": 2, "vegetables": 1 }, "equipment": "grill", "difficulty": "easy"
+    },
+    {
+      "id": "CK-ORD-046", "name": "Schnitzel", "cuisine": "Austria",
+      "fact": "In Austria, a genuine Wiener Schnitzel must be veal - breaded pork is called 'Schnitzel Wiener Art'.",
+      "ingredients": { "meat": 1, "flour": 1, "eggs": 1 }, "equipment": "pan", "equipmentAlt": "oven", "difficulty": "easy"
+    },
+    {
+      "id": "CK-ORD-047", "name": "Pretzel", "cuisine": "Germany",
+      "fact": "The pretzel's loop is said to resemble crossed arms in prayer - and the shape may be over a thousand years old.",
+      "ingredients": { "flour": 2, "sugar": 1, "pepper_salt": 1 }, "equipment": "oven", "difficulty": "medium"
+    },
+    {
+      "id": "CK-ORD-048", "name": "Waffles", "cuisine": "Belgium",
+      "fact": "Waffles were cooked over a fire with long-handled irons long before electric waffle makers existed.",
+      "ingredients": { "flour": 1, "eggs": 1, "dairy": 1, "sugar": 1 }, "equipment": "grill", "difficulty": "medium"
+    },
+    {
+      "id": "CK-ORD-049", "name": "Shepherd's Pie", "cuisine": "Ireland",
+      "fact": "It is only shepherd's pie if it is lamb - with beef it is technically 'cottage pie'.",
+      "ingredients": { "meat": 1, "vegetables": 1, "flour": 1 }, "equipment": "oven", "difficulty": "easy"
+    },
+    {
+      "id": "CK-ORD-050", "name": "Full English Breakfast", "cuisine": "England",
+      "fact": "The full English is so big that some hotels serve it as both breakfast and lunch.",
+      "ingredients": { "eggs": 1, "meat": 1, "mushrooms": 1, "vegetables": 1 }, "equipment": "pan", "equipmentAlt": "oven", "difficulty": "medium"
+    },
+    {
+      "id": "CK-ORD-051", "name": "Bangers & Mash", "cuisine": "England",
+      "fact": "The word 'bangers' reportedly comes from sausages that popped and sizzled - sometimes exploding - during WWII rationing.",
+      "ingredients": { "meat": 1, "vegetables": 1 }, "equipment": "pan", "equipmentAlt": "oven", "difficulty": "easy"
+    },
+    {
+      "id": "CK-ORD-052", "name": "Sunday Roast", "cuisine": "England",
+      "fact": "The Sunday roast is a British institution - Yorkshire pudding was originally cooked under the meat, catching the drippings.",
+      "ingredients": { "meat": 2, "vegetables": 1, "flour": 1 }, "equipment": "oven", "difficulty": "medium"
+    },
+    {
+      "id": "CK-ORD-053", "name": "Sticky Toffee Pudding", "cuisine": "England",
+      "fact": "Despite the name, sticky toffee pudding is a sponge cake - dark and moist thanks to chopped dates.",
+      "ingredients": { "flour": 1, "sugar": 2, "dairy": 1 }, "equipment": "oven", "difficulty": "medium"
+    },
+    {
+      "id": "CK-ORD-054", "name": "Burger", "cuisine": "United States",
+      "fact": "The cheeseburger was not inevitable - one classic claim is that the first was served in Pasadena in the 1920s.",
+      "ingredients": { "meat": 1, "flour": 1, "vegetables": 1, "dairy": 1 }, "equipment": "grill", "difficulty": "medium"
+    },
+    {
+      "id": "CK-ORD-055", "name": "Hot Dog", "cuisine": "United States",
+      "fact": "The name 'hot dog' reportedly started as a joke about the rumor that sausages contained dog meat.",
+      "ingredients": { "meat": 1, "flour": 1, "vegetables": 1 }, "equipment": "grill", "difficulty": "easy"
+    },
+    {
+      "id": "CK-ORD-056", "name": "Pancakes", "cuisine": "United States",
+      "fact": "Pancakes exist on every continent - ancient Greeks and Romans ate them with honey.",
+      "ingredients": { "flour": 1, "eggs": 1, "dairy": 1, "sugar": 1 }, "equipment": "pan", "equipmentAlt": "grill", "difficulty": "medium"
+    },
+    {
+      "id": "CK-ORD-057", "name": "Mac & Cheese", "cuisine": "United States",
+      "fact": "Thomas Jefferson reportedly served a pasta-and-cheese dish at the White House - mac & cheese is older than the box.",
+      "ingredients": { "pasta": 1, "dairy": 2 }, "equipment": "oven", "equipmentAlt": "pan", "difficulty": "easy"
+    },
+    {
+      "id": "CK-ORD-058", "name": "Clam Chowder", "cuisine": "United States",
+      "fact": "Manhattan clam chowder is tomato-based and New England is creamy - and New Englanders argue louder.",
+      "ingredients": { "seafood": 1, "vegetables": 1, "dairy": 1, "flour": 1 }, "equipment": "pan", "equipmentAlt": "steamer", "difficulty": "medium"
+    },
+    {
+      "id": "CK-ORD-059", "name": "BBQ Ribs", "cuisine": "United States",
+      "fact": "Barbecue comes from the Spanish 'barbacoa' - a Caribbean word for a wooden grilling frame.",
+      "ingredients": { "meat": 2, "sugar": 1, "spices": 1 }, "equipment": "grill", "difficulty": "medium"
+    },
+    {
+      "id": "CK-ORD-060", "name": "Cornbread", "cuisine": "United States",
+      "fact": "Cornbread is older than the United States - Native Americans baked corn in ashes for centuries.",
+      "ingredients": { "flour": 1, "dairy": 1, "eggs": 1 }, "equipment": "oven", "difficulty": "easy"
+    },
+    {
+      "id": "CK-ORD-061", "name": "Cheesecake", "cuisine": "United States",
+      "fact": "Cheesecake is ancient - Greeks made it, and the Romans called it 'libum'.",
+      "ingredients": { "flour": 1, "dairy": 2, "eggs": 1, "sugar": 1 }, "equipment": "oven", "difficulty": "medium"
+    },
+    {
+      "id": "CK-ORD-062", "name": "Smoothie", "cuisine": "United States",
+      "fact": "The word 'smoothie' was a 1930s name for a fruit drink - the modern craze took off in California in the 1960s.",
+      "ingredients": { "fruits": 2, "dairy": 1 }, "equipment": "blender", "equipmentAlt": "knife", "difficulty": "easy"
+    },
+    {
+      "id": "CK-ORD-063", "name": "Guacamole", "cuisine": "Mexico",
+      "fact": "The name comes from Nahuatl 'ahuacamolli' - avocado sauce - and avocados have been eaten in Mexico for millennia.",
+      "ingredients": { "vegetables": 1, "spices": 1, "pepper_salt": 1 }, "equipment": "food_processor", "equipmentAlt": "knife", "difficulty": "easy"
+    },
+    {
+      "id": "CK-ORD-064", "name": "Tacos", "cuisine": "Mexico",
+      "fact": "The word 'taco' may come from miners' paper-wrapped explosive charges - or from an old word for a plug. Nobody is sure.",
+      "ingredients": { "flour": 1, "meat": 1, "vegetables": 1, "spices": 1 }, "equipment": "pan", "equipmentAlt": "grill", "difficulty": "medium"
+    },
+    {
+      "id": "CK-ORD-065", "name": "Nachos", "cuisine": "Mexico",
+      "fact": "Nachos were invented in 1943 in Piedras Negras, Mexico - named after the waiter, Nacho.",
+      "ingredients": { "flour": 1, "dairy": 1, "spices": 1 }, "equipment": "oven", "difficulty": "easy"
+    },
+    {
+      "id": "CK-ORD-066", "name": "Empanadas", "cuisine": "Argentina",
+      "fact": "Empanada means 'wrapped in bread' - and every Latin American country has its own filling.",
+      "ingredients": { "flour": 1, "meat": 1, "vegetables": 1 }, "equipment": "pan", "equipmentAlt": "oven", "difficulty": "easy"
+    },
+    {
+      "id": "CK-ORD-067", "name": "Ceviche", "cuisine": "Peru",
+      "fact": "Ceviche is 'cooked' by lime, not heat - the acid changes the fish protein the same way cooking does.",
+      "ingredients": { "fish": 2, "fruits": 1, "spices": 1 }, "equipment": "knife", "difficulty": "medium"
+    },
+    {
+      "id": "CK-ORD-068", "name": "Feijoada", "cuisine": "Brazil",
+      "fact": "Feijoada is Brazil's national dish - black beans and pork, served with rice and orange slices.",
+      "ingredients": { "meat": 2, "vegetables": 1 }, "equipment": "pan", "equipmentAlt": "oven", "difficulty": "medium"
+    },
+    {
+      "id": "CK-ORD-069", "name": "Poutine", "cuisine": "Canada",
+      "fact": "Poutine appeared in 1950s Quebec - the name is said to be slang for 'mess'.",
+      "ingredients": { "vegetables": 1, "dairy": 1, "meat": 1 }, "equipment": "pan", "difficulty": "easy"
+    },
+    {
+      "id": "CK-ORD-070", "name": "Buffalo Wings", "cuisine": "United States",
+      "fact": "Buffalo wings are named after Buffalo, New York - not the animal.",
+      "ingredients": { "meat": 2, "spices": 1, "dairy": 1 }, "equipment": "oven", "equipmentAlt": "grill", "difficulty": "medium"
+    },
+    {
+      "id": "CK-ORD-071", "name": "Jollof Rice", "cuisine": "Nigeria",
+      "fact": "Jollof rice comes with a standing argument: Ghana and Nigeria each insist theirs is better.",
+      "ingredients": { "rice": 2, "vegetables": 1, "spices": 1 }, "equipment": "pan", "equipmentAlt": "oven", "difficulty": "medium"
+    },
+    {
+      "id": "CK-ORD-072", "name": "Injera", "cuisine": "Ethiopia",
+      "fact": "Injera is sour fermented teff flatbread - it doubles as the plate and the fork.",
+      "ingredients": { "flour": 2 }, "equipment": "pan", "difficulty": "easy"
+    },
+    {
+      "id": "CK-ORD-073", "name": "Tagine", "cuisine": "Morocco",
+      "fact": "A tagine is both the dish and the pot - the cone-shaped lid traps steam so the food cooks in its own juice.",
+      "ingredients": { "meat": 1, "vegetables": 2, "spices": 1 }, "equipment": "steamer", "difficulty": "medium"
+    },
+    {
+      "id": "CK-ORD-074", "name": "Hummus", "cuisine": "Lebanon",
+      "fact": "Hummus means 'chickpeas' in Arabic - the full name is hummus bi tahini.",
+      "ingredients": { "vegetables": 1, "spices": 1, "pepper_salt": 1 }, "equipment": "food_processor", "equipmentAlt": "blender", "difficulty": "easy"
+    },
+    {
+      "id": "CK-ORD-075", "name": "Falafel", "cuisine": "Middle East",
+      "fact": "Falafel is fried chickpea (or fava) - Lebanon and Israel both claim to have invented it.",
+      "ingredients": { "vegetables": 1, "flour": 1, "spices": 1 }, "equipment": "pan", "equipmentAlt": "food_processor", "difficulty": "easy"
+    },
+    {
+      "id": "CK-ORD-076", "name": "Shakshuka", "cuisine": "Israel",
+      "fact": "Shakshuka comes from North Africa - the name is Arabic for 'a mixture'.",
+      "ingredients": { "eggs": 2, "vegetables": 2, "spices": 1 }, "equipment": "pan", "equipmentAlt": "oven", "difficulty": "medium"
+    },
+    {
+      "id": "CK-ORD-077", "name": "Couscous", "cuisine": "Morocco",
+      "fact": "Couscous is steamed three times - each pass makes the semolina fluffier.",
+      "ingredients": { "flour": 1, "vegetables": 1, "meat": 1, "spices": 1 }, "equipment": "steamer", "difficulty": "medium"
+    },
+    {
+      "id": "CK-ORD-078", "name": "Donuts", "cuisine": "United States",
+      "fact": "The donut hole may come from the 'dough knot' sailors fried at sea - or from a legend about a captain who hated the soggy middle.",
+      "ingredients": { "flour": 1, "sugar": 1, "eggs": 1, "dairy": 1 }, "equipment": "pan", "equipmentAlt": "oven", "difficulty": "medium"
+    },
+    {
+      "id": "CK-ORD-079", "name": "Cupcake", "cuisine": "United States",
+      "fact": "Cupcakes were named for being baked in cups - small ceramic bowls - before paper liners existed.",
+      "ingredients": { "flour": 1, "sugar": 1, "eggs": 1, "dairy": 1 }, "equipment": "oven", "difficulty": "medium"
+    },
+    {
+      "id": "CK-ORD-080", "name": "Brownie", "cuisine": "United States",
+      "fact": "One story says the first brownie was a forgotten cake, made in Chicago in the 1890s.",
+      "ingredients": { "flour": 1, "sugar": 1, "eggs": 1, "dairy": 1 }, "equipment": "oven", "difficulty": "medium"
+    },
+    {
+      "id": "CK-ORD-081", "name": "Milkshake", "cuisine": "United States",
+      "fact": "Milkshakes were once a whiskey-and-egg drink - the ice cream version came later.",
+      "ingredients": { "dairy": 2, "fruits": 1, "sugar": 1 }, "equipment": "blender", "difficulty": "easy"
+    },
+    {
+      "id": "CK-ORD-082", "name": "Fruit Salad", "cuisine": "Anywhere",
+      "fact": "Fruit salads are ancient - Romans served fruit with honey and pepper, and called it a luxury.",
+      "ingredients": { "fruits": 2, "sugar": 1 }, "equipment": "knife", "difficulty": "easy"
+    },
+    {
+      "id": "CK-ORD-083", "name": "Gazpacho", "cuisine": "Spain",
+      "fact": "Gazpacho was originally bread, garlic, oil and vinegar - tomatoes only arrived from the Americas.",
+      "ingredients": { "vegetables": 2, "spices": 1, "pepper_salt": 1 }, "equipment": "blender", "difficulty": "easy"
+    },
+    {
+      "id": "CK-ORD-084", "name": "Crepes", "cuisine": "France",
+      "fact": "In Brittany, crepes are so beloved that February 2 - la Chandeleur - is practically a national crepe day.",
+      "ingredients": { "flour": 1, "eggs": 1, "dairy": 1 }, "equipment": "pan", "difficulty": "easy"
+    },
+    {
+      "id": "CK-ORD-085", "name": "Croissant", "cuisine": "France",
+      "fact": "The croissant is Austrian, not French - legend has it the kipferl shape reached Paris with Marie-Antoinette.",
+      "ingredients": { "flour": 1, "dairy": 1, "sugar": 1 }, "equipment": "oven", "difficulty": "easy"
+    },
+    {
+      "id": "CK-ORD-086", "name": "Baguette", "cuisine": "France",
+      "fact": "One theory for the long thin shape: a loaf that could be broken by hand and shared, no knife needed.",
+      "ingredients": { "flour": 2, "pepper_salt": 1 }, "equipment": "oven", "difficulty": "medium"
+    },
+    {
+      "id": "CK-ORD-087", "name": "Churros", "cuisine": "Spain",
+      "fact": "Churros are piped through a star-shaped nozzle - the ridges help the outside crisp.",
+      "ingredients": { "flour": 1, "sugar": 1, "eggs": 1 }, "equipment": "pan", "equipmentAlt": "oven", "difficulty": "easy"
+    },
+    {
+      "id": "CK-ORD-088", "name": "Tortilla Española", "cuisine": "Spain",
+      "fact": "The Spanish tortilla is a thick potato omelette - and whether it needs onion is the national argument.",
+      "ingredients": { "eggs": 2, "vegetables": 1 }, "equipment": "pan", "equipmentAlt": "oven", "difficulty": "easy"
+    },
+    {
+      "id": "CK-ORD-089", "name": "Gnocchi", "cuisine": "Italy",
+      "fact": "Gnocchi means 'lumps' - and a light hand matters: too much flour makes them heavy.",
+      "ingredients": { "flour": 1, "vegetables": 1, "eggs": 1, "dairy": 1 }, "equipment": "pan", "equipmentAlt": "steamer", "difficulty": "medium"
+    },
+    {
+      "id": "CK-ORD-090", "name": "Bruschetta", "cuisine": "Italy",
+      "fact": "Bruschetta comes from 'bruscare' - to toast over coals - and the bread is traditionally rubbed with garlic.",
+      "ingredients": { "flour": 1, "vegetables": 2, "spices": 1 }, "equipment": "grill", "difficulty": "medium"
+    },
+    {
+      "id": "CK-ORD-091", "name": "Sorbet", "cuisine": "Italy",
+      "fact": "Sorbet has no dairy - just fruit, sugar and water - which is why it freezes icier than ice cream.",
+      "ingredients": { "fruits": 2, "sugar": 1 }, "equipment": "freezer", "equipmentAlt": "blender", "difficulty": "easy"
+    },
+    {
+      "id": "CK-ORD-092", "name": "Popsicle", "cuisine": "United States",
+      "fact": "The popsicle was invented by an 11-year-old in 1905 - he left a soda stirrer in a glass overnight.",
+      "ingredients": { "fruits": 1, "sugar": 1 }, "equipment": "freezer", "difficulty": "easy"
+    },
+    {
+      "id": "CK-ORD-093", "name": "Devon Cream Tea", "cuisine": "England",
+      "fact": "Cream tea etiquette is serious in Devon and Cornwall - and they argue about whether cream or jam goes first.",
+      "ingredients": { "flour": 1, "dairy": 1, "fruits": 1 }, "equipment": "oven", "difficulty": "easy"
+    },
+    {
+      "id": "CK-ORD-094", "name": "Scones", "cuisine": "Scotland",
+      "fact": "Scones were originally baked on a griddle - and the name may come from the Stone of Scone.",
+      "ingredients": { "flour": 2, "dairy": 1, "sugar": 1 }, "equipment": "oven", "difficulty": "medium"
+    },
+    {
+      "id": "CK-ORD-095", "name": "Haggis", "cuisine": "Scotland",
+      "fact": "Haggis is traditionally cooked in a sheep's stomach - and Burns Night celebrates it every January 25.",
+      "ingredients": { "meat": 2, "flour": 1, "vegetables": 1 }, "equipment": "pan", "equipmentAlt": "steamer", "difficulty": "medium"
+    },
+    {
+      "id": "CK-ORD-096", "name": "Black Pudding", "cuisine": "England",
+      "fact": "Black pudding is blood sausage - and it is a breakfast staple in Britain.",
+      "ingredients": { "meat": 1, "flour": 1, "pepper_salt": 1 }, "equipment": "pan", "equipmentAlt": "grill", "difficulty": "easy"
+    },
+    {
+      "id": "CK-ORD-097", "name": "Gyro", "cuisine": "Greece",
+      "fact": "The word 'gyro' means 'turn' - the meat spins on a vertical spit.",
+      "ingredients": { "meat": 2, "flour": 1, "vegetables": 1 }, "equipment": "grill", "difficulty": "medium"
+    },
+    {
+      "id": "CK-ORD-098", "name": "Moussaka", "cuisine": "Greece",
+      "fact": "Moussaka is layered like lasagna - but Greeks use eggplant and a thick béchamel.",
+      "ingredients": { "meat": 1, "vegetables": 2, "dairy": 1 }, "equipment": "oven", "difficulty": "medium"
+    },
+    {
+      "id": "CK-ORD-099", "name": "Pierogi", "cuisine": "Poland",
+      "fact": "Pierogi are dumplings with dozens of fillings - potato and cheese is the most popular in Poland.",
+      "ingredients": { "flour": 1, "vegetables": 1, "dairy": 1 }, "equipment": "pan", "equipmentAlt": "steamer", "difficulty": "easy"
+    },
+    {
+      "id": "CK-ORD-100", "name": "Goulash", "cuisine": "Hungary",
+      "fact": "Goulash is Hungary's national dish - the name comes from 'gulyás', a herdsman.",
+      "ingredients": { "meat": 2, "vegetables": 1, "spices": 1 }, "equipment": "pan", "equipmentAlt": "oven", "difficulty": "medium"
+    }
+  ]
+}

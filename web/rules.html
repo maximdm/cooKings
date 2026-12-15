@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cooKINGS - how to play</title>
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="badge" href="/">cooKINGS</a>
+  <span class="muted">How to play</span>
+</header>
+
+<main class="rules">
+  <section class="panel">
+    <h2>🎯 The goal</h2>
+    <p>Be the chef with the <b>most coins</b> after 5 services - or grab
+    <b>8 coins</b> first and win immediately.</p>
+    <p class="muted">3-10 players · ~30 minutes · ages 6+ (Mischief) / 10+ (Mystery)</p>
+  </section>
+
+  <section class="panel">
+    <h2>🍽️ The table</h2>
+    <p>Orders appear on the table, one dish at a time (up to 3 at once). Each order shows the
+    ingredients it needs and the equipment it needs.</p>
+    <div class="slots demo">
+      <span class="slot"><img src="/art/ingredient/rice.svg" alt="">2/2</span>
+      <span class="slot"><img src="/art/ingredient/seafood.svg" alt="">1/1</span>
+      <span class="slot equip">knife ?</span>
+    </div>
+    <p><b>Everyone cooks the same dish.</b> Add ingredient cards until the order is complete.</p>
+    <p>The <b>equipment is always the last card</b>. When you play it, the dish is served.
+    If it matches the order, you get the <b>tip: 1 coin</b>. If not - served, but no tip.</p>
+  </section>
+
+  <section class="panel">
+    <h2>⏱️ Your turn</h2>
+    <p>On your turn (a few seconds - hurry!), do <b>one</b> thing:</p>
+    <ul>
+      <li>play an ingredient on an order</li>
+      <li>play the equipment (only when all ingredients are on)</li>
+      <li>play a special card</li>
+      <li>discard a card you don't want</li>
+    </ul>
+    <p class="muted">Miss two turns in a row and you sit out the rest of the service.</p>
+  </section>
+
+  <section class="panel">
+    <h2>🔥 Watch out</h2>
+    <ul>
+      <li><b>Wrong ingredient?</b> The dish burns. Fix it before the turn comes back to you:
+      pay 1 coin and place the right ingredient - or the dish fails.</li>
+      <li><b>Hourglass empty?</b> The dish fails.</li>
+      <li><b>Special cards</b> can freeze timers, steal cards, swap hands, destroy equipment...
+      and one of them burns the whole kitchen.</li>
+    </ul>
+  </section>
+
+  <section class="panel">
+    <h2>🪙 Coins</h2>
+    <table class="ruletable">
+      <tr><td>Matching equipment tip</td><td>+1</td></tr>
+      <tr><td>Service payout (1 / 2 / 3 dishes delivered)</td><td>+1 / +2 / +4</td></tr>
+      <tr><td>Saboteur: perfect service</td><td>+1</td></tr>
+      <tr><td>Saboteur: each failed order</td><td>+2</td></tr>
+      <tr><td>Vote: cooks catch the saboteur</td><td>+1 each cook</td></tr>
+      <tr><td>Vote: saboteur not caught</td><td>+1 each saboteur</td></tr>
+      <tr><td>Fix a burned dish</td><td>-1</td></tr>
+      <tr><td>Buy a missing ingredient (once per order)</td><td>-2</td></tr>
+    </table>
+  </section>
+
+  <section class="panel">
+    <h2>🦜 The saboteur</h2>
+    <p>Every service, one chef (two at 8+ players) secretly becomes <b>Cu'cu'cu</b> -
+    the saboteur. They want dishes to fail, without getting caught.</p>
+    <p>At the end of the service everyone votes: <b>who was the saboteur?</b>
+    Caught? Every cook earns a coin. Not caught? The saboteur earns one.</p>
+    <p class="muted">Mischief mode: the saboteur is revealed at the start instead,
+    gets +1 per failed order, and there is no vote.</p>
+  </section>
+
+  <section class="panel">
+    <h2>🏁 The end</h2>
+    <p>After 5 services, the chef with the most coins wins. Tied? One more service.</p>
+  </section>
+
+  <details class="panel storybox">
+    <summary>📖 The legend of the toucan chef</summary>
+    <div class="story">
+      <p><i>The royal kitchen of cooKINGS never sleeps. The King insists on dinner at sunset, sharp,
+      and the King's hourglass insists on ninety seconds per dish, sharper...</i></p>
+      <p>A toucan waddles in wearing a chef's hat three sizes too small, salts everything including
+      the King's tea, flips the hourglass with one wing - and the soup begins to smoke. Nine chefs
+      point at the toucan. The toucan points at the pot. The King tastes the soup and asks for
+      seconds.</p>
+      <p class="muted">The full story lives in <code>story.md</code> - and yes, the toucan is a chef.
+      A normal one. <a href="/story" style="color:var(--gold)">Read the whole legend →</a></p>
+    </div>
+  </details>
+
+  <p class="center-row"><a class="btn" href="/">← Back to the kitchen</a></p>
+</main>
+</body>
+</html>

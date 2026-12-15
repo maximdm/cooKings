@@ -1,0 +1,6 @@
+# Normalize text files to LF in the repository (no CRLF churn on Windows)
+* text=auto eol=lf
+
+# Binary-ish assets
+*.afdesign binary
+*.png binary

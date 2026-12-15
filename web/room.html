@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>cooKINGS - your kitchen</title>
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body class="phone">
+<header class="topbar">
+  <span class="badge" id="code">----</span>
+  <span class="chef king" id="chef" hidden></span>
+  <span class="coins" id="coins">0</span>
+  <button id="snd" class="sound" title="Toggle sound">🔊</button>
+</header>
+
+<div id="turnBar" class="turnstrip"></div>
+<div class="turnprogress"><div id="turnProgress"></div></div>
+<div id="deckline" class="deckline"></div>
+<div id="hint" class="hint"></div>
+<button id="burnBtn" class="burnbtn" hidden>BURN THE KITCHEN</button>
+
+<nav class="tabs" id="tabs" hidden>
+  <button data-tab="cards" class="active">Your cards</button>
+  <button data-tab="table">Table</button>
+  <button data-tab="log">Log</button>
+</nav>
+
+<main id="game" hidden>
+  <section id="tab-cards" class="tabpanel">
+    <div id="hand" class="hand"></div>
+    <div id="chefInfo" class="chefinfo"></div>
+  </section>
+
+  <section id="tab-table" class="tabpanel" hidden>
+    <div id="orders" class="orders"></div>
+    <h3>Chefs</h3>
+    <div id="players" class="players-chips"></div>
+  </section>
+
+  <section id="tab-log" class="tabpanel" hidden>
+    <ul id="feed" class="feed"></ul>
+  </section>
+</main>
+
+<section id="voteBox" class="takeover" hidden>
+  <h2 id="voteTitle">Who is the saboteur?</h2>
+  <p id="voteSub" class="muted">Point at one chef</p>
+  <div id="voteTargets" class="votegrid"></div>
+</section>
+
+<section id="joinBox" class="panel joinbox" hidden>
+  <h2 id="joinTitle">Join the kitchen</h2>
+  <div class="row">
+    <input id="nameInput" placeholder="Your chef name" maxlength="20">
+    <button id="joinBtn" class="primary">Join</button>
+  </div>
+  <button id="startBtn" class="primary wide" hidden>START THE SERVICE</button>
+</section>
+
+<div id="fx"></div>
+<div id="toast" class="toast" hidden></div>
+<script src="/static/art.js"></script>
+<script src="/static/room.js"></script>
+</body>
+</html>

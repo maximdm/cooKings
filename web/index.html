@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cooKINGS</title>
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body class="center">
+<main class="landing">
+  <img class="logo-img" src="/static/logo.svg" alt="cooKINGS">
+  <div class="steam" aria-hidden="true"><span></span><span></span><span></span></div>
+  <p class="muted tagline">Real-time cooking chaos for 3-10 chefs.</p>
+  <p class="muted tagline">Real-time cooking chaos for 3-10 chefs.</p>
+
+  <section class="panel">
+    <h2>Host a game</h2>
+    <div class="row">
+      <label>Seats
+        <select id="seats">
+          <option>3</option><option>4</option><option>5</option><option>6</option>
+          <option>7</option><option>8</option><option>9</option><option selected>10</option>
+        </select>
+      </label>
+      <label>Mode
+        <select id="mode">
+          <option value="mystery">Mystery - hidden saboteur</option>
+          <option value="mischief">Mischief - public saboteur</option>
+        </select>
+      </label>
+    </div>
+    <button id="create" class="primary">Create room</button>
+    <button id="quick" style="margin-left:8px">⚡ Quick play with bots</button>
+  </section>
+
+  <section class="panel">
+    <h2>Join a game</h2>
+    <div class="row">
+      <input id="code" placeholder="Room code" maxlength="4" autocapitalize="characters">
+      <button id="join">Join</button>
+    </div>
+  </section>
+
+  <p class="tagline center-row">
+    <a class="btn" href="/rules">📖 How to play</a>
+    <a class="btn" href="/story">🦜 The legend</a>
+  </p>
+
+  <div class="cardfan" aria-hidden="true">
+    <div class="fan-card"><img src="/art/ingredient/dairy.svg" alt=""><span>Dairy</span></div>
+    <div class="fan-card eq"><img src="/art/equipment/oven.svg" alt=""><span>Oven</span></div>
+    <div class="fan-card sp"><img src="/art/special/freeze_turn.svg" alt=""><span>Freeze</span></div>
+    <div class="fan-card ch"><img src="/art/chef/toucan_chef_sabouteur.svg" alt=""><span>Cu'cu'cu</span></div>
+  </div>
+
+  <p class="muted small">Host the table screen on a laptop or TV, and join from your phone with the QR code.</p>
+</main>
+<script>
+document.getElementById('create').onclick = async () => {
+  const res = await fetch('/api/rooms', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({
+      seats: +document.getElementById('seats').value,
+      mode: document.getElementById('mode').value,
+    }),
+  });
+  const data = await res.json();
+  if (!res.ok) { alert(data.error || 'Could not create the room'); return; }
+  location.href = `/table/${data.code}?host=${data.hostToken}`;
+};
+document.getElementById('join').onclick = () => {
+  const code = document.getElementById('code').value.trim().toUpperCase();
+  if (code) location.href = `/room/${code}`;
+};
+document.getElementById('quick').onclick = async () => {
+  const res = await fetch('/api/rooms', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({ seats: 10, mode: 'mystery' }),
+  });
+  const data = await res.json();
+  if (!res.ok) { alert(data.error || 'Could not create the room'); return; }
+  location.href = `/table/${data.code}?host=${data.hostToken}&auto=1`;
+};
+document.getElementById('code').addEventListener('keydown', e => {
+  if (e.key === 'Enter') document.getElementById('join').click();
+});
+</script>
+</body>
+</html>

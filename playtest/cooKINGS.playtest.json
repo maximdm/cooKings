@@ -1,0 +1,143 @@
+{
+  "version": "2.1.0-playtest",
+  "cards": [
+    { "id": "CK-ING-001", "type": "ingredient", "name": "Dairy", "category": "dairy", "copies": 6, "art": "ingredient cards/dairy.svg" },
+    { "id": "CK-ING-002", "type": "ingredient", "name": "Vegetables", "category": "vegetables", "copies": 6, "art": "ingredient cards/vegetables.svg" },
+    { "id": "CK-ING-003", "type": "ingredient", "name": "Meat", "category": "meat", "copies": 6, "art": "ingredient cards/meat.svg" },
+    { "id": "CK-ING-004", "type": "ingredient", "name": "Fish", "category": "fish", "copies": 5, "art": "ingredient cards/fish.svg" },
+    { "id": "CK-ING-005", "type": "ingredient", "name": "Fruits", "category": "fruits", "copies": 4, "art": "ingredient cards/fruit.svg" },
+    { "id": "CK-ING-006", "type": "ingredient", "name": "Eggs", "category": "eggs", "copies": 5, "art": "ingredient cards/eggs.svg" },
+    { "id": "CK-ING-007", "type": "ingredient", "name": "Flour", "category": "flour", "copies": 5, "art": "ingredient cards/flour.svg" },
+    { "id": "CK-ING-008", "type": "ingredient", "name": "Sugar", "category": "sugar", "copies": 4, "art": "ingredient cards/sugar.svg" },
+    { "id": "CK-ING-009", "type": "ingredient", "name": "Mushrooms", "category": "mushrooms", "copies": 4, "art": "ingredient cards/mushroom.svg" },
+    { "id": "CK-ING-010", "type": "ingredient", "name": "Seafood", "category": "seafood", "copies": 4, "art": "ingredient cards/seafood.svg" },
+    { "id": "CK-ING-011", "type": "ingredient", "name": "Rice", "category": "rice", "copies": 5, "art": "ingredient cards/rice.svg" },
+    { "id": "CK-ING-012", "type": "ingredient", "name": "Pasta", "category": "pasta", "copies": 3 },
+    { "id": "CK-ING-013", "type": "ingredient", "name": "Pepper & salt", "category": "pepper_salt", "copies": 2, "art": "ingredient cards/Salt and pepper shakers.svg" },
+    { "id": "CK-ING-014", "type": "ingredient", "name": "Spices", "category": "spices", "copies": 1, "art": "ingredient cards/spices.svg" },
+
+    { "id": "CK-EQP-001", "type": "equipment", "name": "Knife", "kind": "knife", "value": 1, "copies": 3, "art": "equipment cards/knife.svg" },
+    { "id": "CK-EQP-002", "type": "equipment", "name": "Oven", "kind": "oven", "value": 1, "copies": 3, "art": "equipment cards/oven.svg" },
+    { "id": "CK-EQP-003", "type": "equipment", "name": "Pan", "kind": "pan", "value": 1, "copies": 3, "art": "equipment cards/pan.svg" },
+    { "id": "CK-EQP-004", "type": "equipment", "name": "Steamer", "kind": "steamer", "value": 1, "copies": 2, "art": "equipment cards/steamer.svg" },
+    { "id": "CK-EQP-005", "type": "equipment", "name": "Blender", "kind": "blender", "value": 2, "copies": 2, "art": "equipment cards/blender.svg" },
+    { "id": "CK-EQP-006", "type": "equipment", "name": "Food processor", "kind": "food_processor", "value": 2, "copies": 2, "art": "equipment cards/food_processor.svg" },
+    { "id": "CK-EQP-007", "type": "equipment", "name": "Grill", "kind": "grill", "value": 2, "copies": 2, "art": "equipment cards/grill.svg" },
+    { "id": "CK-EQP-008", "type": "equipment", "name": "Freezer", "kind": "freezer", "value": 2, "copies": 3, "art": "equipment cards/freezer.svg" },
+
+    { "id": "CK-SPC-001", "type": "special", "name": "Freeze", "effect": "freeze", "copies": 3, "art": "special cards/freeze_turn.svg" },
+    { "id": "CK-SPC-002", "type": "special", "name": "Swap turn", "effect": "swap_turn", "copies": 3, "art": "special cards/swap turn.svg" },
+    { "id": "CK-SPC-003", "type": "special", "name": "Change hands", "effect": "change_hands", "copies": 2, "art": "special cards/change hands of cards.svg" },
+    { "id": "CK-SPC-004", "type": "special", "name": "-1 card", "effect": "minus_one_card", "copies": 2, "art": "special cards/minus1.svg" },
+    { "id": "CK-SPC-005", "type": "special", "name": "+1 card", "effect": "plus_one_card", "copies": 2, "art": "special cards/plus1.svg" },
+    { "id": "CK-SPC-006", "type": "special", "name": "Rotate hourglass", "effect": "rotate_hourglass", "copies": 2, "art": "special cards/rotate hourglass.svg" },
+    { "id": "CK-SPC-007", "type": "special", "name": "Destroy equipment", "effect": "destroy_equipment", "copies": 2, "art": "special cards/destroy equipment.svg" },
+    { "id": "CK-SPC-008", "type": "special", "name": "Throw ingredient", "effect": "throw_ingredient", "copies": 2, "art": "special cards/throw one ingredient.svg" },
+    { "id": "CK-SPC-009", "type": "special", "name": "Burn kitchen", "effect": "burn_kitchen", "copies": 2, "art": "special cards/burn kitchen.svg" },
+
+    { "id": "CK-CHF-001", "type": "chef", "name": "King Chef", "role": "king", "copies": 8, "art": "cards_examples/chef_card_front_kuku.svg" },
+    { "id": "CK-CHF-009", "type": "chef", "name": "Cu'cu'cu", "role": "saboteur", "copies": 2, "art": "cards_examples/chef_card_front_cucucu.svg" }
+  ],
+  "recipes": [
+    {
+      "id": "CK-ORD-001", "name": "Sushi", "cuisine": "Japan",
+      "fact": "Sushi began as a way to preserve fish in fermented rice - the rice was thrown away and only the fish was eaten.",
+      "ingredients": { "rice": 2, "seafood": 1 }, "equipment": "knife", "difficulty": "easy"
+    },
+    {
+      "id": "CK-ORD-002", "name": "Carbonara", "cuisine": "Italy",
+      "fact": "Carbonara is said to have been born in Rome after WWII, inspired by American soldiers' bacon and eggs.",
+      "ingredients": { "pasta": 1, "meat": 1, "dairy": 1, "eggs": 1 }, "equipment": "pan", "difficulty": "medium"
+    },
+    {
+      "id": "CK-ORD-003", "name": "Tomato Soup", "cuisine": "United States",
+      "fact": "Pop artist Andy Warhol reportedly ate tomato soup for lunch almost every day for 20 years straight.",
+      "ingredients": { "vegetables": 2, "dairy": 1 }, "equipment": "blender", "difficulty": "easy"
+    },
+    {
+      "id": "CK-ORD-004", "name": "Paella", "cuisine": "Spain",
+      "fact": "Paella is named after the pan it is cooked in - 'paella' is the Valencian word for frying pan.",
+      "ingredients": { "rice": 2, "seafood": 1, "vegetables": 1 }, "equipment": "pan", "difficulty": "medium"
+    },
+    {
+      "id": "CK-ORD-005", "name": "Omelette", "cuisine": "France",
+      "fact": "A French omelette is rolled, not folded - the folded version is the American diner style.",
+      "ingredients": { "eggs": 2, "dairy": 1, "vegetables": 1 }, "equipment": "pan", "difficulty": "medium"
+    },
+    {
+      "id": "CK-ORD-006", "name": "Ramen", "cuisine": "Japan",
+      "fact": "Instant ramen topped a Japanese poll of the best inventions of the 20th century - beating karaoke and the Walkman.",
+      "ingredients": { "pasta": 1, "meat": 1, "vegetables": 1, "eggs": 1 }, "equipment": "steamer", "difficulty": "medium"
+    },
+    {
+      "id": "CK-ORD-007", "name": "Salmon Sashimi", "cuisine": "Japan",
+      "fact": "Sashimi is just the fish - no rice. Sushi chefs say the rice is the hard part, not the fish.",
+      "ingredients": { "fish": 2 }, "equipment": "knife", "difficulty": "easy"
+    },
+    {
+      "id": "CK-ORD-008", "name": "Mushroom Risotto", "cuisine": "Italy",
+      "fact": "Risotto is stirred constantly on purpose: the rice releases starch, and that makes it creamy - no cream needed.",
+      "ingredients": { "rice": 2, "mushrooms": 1, "dairy": 1 }, "equipment": "pan", "difficulty": "medium"
+    },
+    {
+      "id": "CK-ORD-009", "name": "French Toast", "cuisine": "France",
+      "fact": "Despite the name, French toast is ancient - Romans ate it, and it was originally a way to use stale bread.",
+      "ingredients": { "flour": 1, "eggs": 1, "dairy": 1, "sugar": 1 }, "equipment": "pan", "difficulty": "medium"
+    },
+    {
+      "id": "CK-ORD-010", "name": "Egg Fried Rice", "cuisine": "China",
+      "fact": "Fried rice was a leftover dish: day-old rice is drier, so it fries instead of steaming into mush.",
+      "ingredients": { "rice": 2, "eggs": 1, "vegetables": 1 }, "equipment": "pan", "difficulty": "medium"
+    },
+    {
+      "id": "CK-ORD-011", "name": "Mushroom Soup", "cuisine": "France",
+      "fact": "On the tree of life, mushrooms are closer to animals than to plants.",
+      "ingredients": { "mushrooms": 2, "dairy": 1, "flour": 1 }, "equipment": "blender", "difficulty": "medium"
+    },
+    {
+      "id": "CK-ORD-012", "name": "Pizza Margherita", "cuisine": "Italy",
+      "fact": "Legend says the Margherita was named for Queen Margherita in 1889 - tomato, mozzarella and basil matching the Italian flag.",
+      "ingredients": { "flour": 1, "dairy": 1, "vegetables": 1 }, "equipment": "oven", "difficulty": "easy"
+    },
+    {
+      "id": "CK-ORD-013", "name": "Macarons", "cuisine": "France",
+      "fact": "Macarons are so sensitive to humidity that pastry chefs say a rainy day can ruin a whole batch.",
+      "ingredients": { "flour": 1, "sugar": 1, "eggs": 1, "dairy": 1 }, "equipment": "oven", "difficulty": "medium"
+    },
+    {
+      "id": "CK-ORD-014", "name": "Chocolate Cake", "cuisine": "United States",
+      "fact": "Chocolate was a drink for centuries before anyone thought to bake it into a cake.",
+      "ingredients": { "flour": 1, "sugar": 1, "eggs": 1, "dairy": 1 }, "equipment": "oven", "difficulty": "medium"
+    },
+    {
+      "id": "CK-ORD-015", "name": "Apple Pie", "cuisine": "England",
+      "fact": "Apple pie is English, not American - 'as American as apple pie' only took off around WWII.",
+      "ingredients": { "fruits": 1, "flour": 1, "sugar": 1 }, "equipment": "oven", "difficulty": "easy"
+    },
+    {
+      "id": "CK-ORD-016", "name": "Grilled Cheese", "cuisine": "United States",
+      "fact": "The sandwich is named after the Earl of Sandwich, who reportedly wanted meat between bread so he could keep playing cards.",
+      "ingredients": { "flour": 1, "dairy": 2 }, "equipment": "grill", "difficulty": "easy"
+    },
+    {
+      "id": "CK-ORD-017", "name": "Ice Cream", "cuisine": "United States",
+      "fact": "George Washington reportedly spent about $200 on ice cream in 1790 - a small fortune at the time.",
+      "ingredients": { "dairy": 2, "sugar": 1, "eggs": 1 }, "equipment": "freezer", "difficulty": "medium"
+    },
+    {
+      "id": "CK-ORD-018", "name": "Tiramisu", "cuisine": "Italy",
+      "fact": "Tiramisu means 'pick me up' in Italian - and it was supposedly invented in Treviso in the 1960s-70s.",
+      "ingredients": { "eggs": 1, "dairy": 1, "sugar": 1, "flour": 1 }, "equipment": "freezer", "difficulty": "medium"
+    },
+    {
+      "id": "CK-ORD-019", "name": "Pesto", "cuisine": "Italy",
+      "fact": "Pesto comes from 'pestare' - to pound. Traditionally it is made in a mortar, not a food processor.",
+      "ingredients": { "vegetables": 1, "dairy": 1, "spices": 1 }, "equipment": "food_processor", "difficulty": "easy"
+    },
+    {
+      "id": "CK-ORD-020", "name": "Fish & Chips", "cuisine": "England",
+      "fact": "Fish and chips were reportedly exempt from rationing in WWII Britain - comfort food was a national priority.",
+      "ingredients": { "fish": 1, "vegetables": 1, "flour": 1 }, "equipment": "pan", "difficulty": "easy"
+    }
+  ]
+}

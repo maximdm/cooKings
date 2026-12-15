@@ -1,0 +1,186 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cookings.game/schema/cooKINGS.schema.json",
+  "title": "cooKINGS game data",
+  "description": "Card and recipe data shared by the digital game, the print edition and the rules engine.",
+  "type": "object",
+  "required": ["version", "cards", "recipes"],
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "type": "string",
+      "description": "Data format version, e.g. 2.0.0."
+    },
+    "cards": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/card" }
+    },
+    "recipes": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/recipe" }
+    }
+  },
+  "$defs": {
+    "ingredientCategory": {
+      "type": "string",
+      "enum": [
+        "dairy",
+        "vegetables",
+        "meat",
+        "fish",
+        "fruits",
+        "eggs",
+        "flour",
+        "sugar",
+        "mushrooms",
+        "seafood",
+        "rice",
+        "pasta",
+        "pepper_salt",
+        "spices"
+      ]
+    },
+    "equipmentKind": {
+      "type": "string",
+      "enum": [
+        "knife",
+        "oven",
+        "pan",
+        "steamer",
+        "blender",
+        "food_processor",
+        "grill",
+        "freezer"
+      ]
+    },
+    "specialEffect": {
+      "type": "string",
+      "enum": [
+        "freeze",
+        "swap_turn",
+        "change_hands",
+        "minus_one_card",
+        "plus_one_card",
+        "rotate_hourglass",
+        "destroy_equipment",
+        "throw_ingredient",
+        "burn_kitchen"
+      ]
+    },
+    "artPath": {
+      "type": "string",
+      "description": "Path to the SVG art, relative to the project root.",
+      "examples": ["cards_examples/ingredient_card_front.svg"]
+    },
+    "card": {
+      "oneOf": [
+        { "$ref": "#/$defs/ingredientCard" },
+        { "$ref": "#/$defs/equipmentCard" },
+        { "$ref": "#/$defs/specialCard" },
+        { "$ref": "#/$defs/chefCard" }
+      ]
+    },
+    "ingredientCard": {
+      "type": "object",
+      "required": ["id", "type", "name", "category"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^CK-ING-[0-9]{3}$" },
+        "type": { "const": "ingredient" },
+        "name": { "type": "string", "minLength": 1 },
+        "category": { "$ref": "#/$defs/ingredientCategory" },
+        "copies": { "type": "integer", "minimum": 0, "default": 1 },
+        "art": { "$ref": "#/$defs/artPath" }
+      }
+    },
+    "equipmentCard": {
+      "type": "object",
+      "required": ["id", "type", "name", "kind"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^CK-EQP-[0-9]{3}$" },
+        "type": { "const": "equipment" },
+        "name": { "type": "string", "minLength": 1 },
+        "kind": { "$ref": "#/$defs/equipmentKind" },
+        "value": {
+          "type": "integer",
+          "enum": [1, 2],
+          "description": "Printed +/- bonus. Reserved in v2 (see rules variant 13.2)."
+        },
+        "copies": { "type": "integer", "minimum": 0, "default": 1 },
+        "art": { "$ref": "#/$defs/artPath" }
+      }
+    },
+    "specialCard": {
+      "type": "object",
+      "required": ["id", "type", "name", "effect"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^CK-SPC-[0-9]{3}$" },
+        "type": { "const": "special" },
+        "name": { "type": "string", "minLength": 1 },
+        "effect": { "$ref": "#/$defs/specialEffect" },
+        "copies": { "type": "integer", "minimum": 0, "default": 1 },
+        "art": { "$ref": "#/$defs/artPath" }
+      }
+    },
+    "chefCard": {
+      "type": "object",
+      "required": ["id", "type", "name", "role"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^CK-CHF-[0-9]{3}$" },
+        "type": { "const": "chef" },
+        "name": { "type": "string", "minLength": 1 },
+        "role": { "type": "string", "enum": ["king", "saboteur"] },
+        "copies": { "type": "integer", "minimum": 0, "default": 1 },
+        "art": { "$ref": "#/$defs/artPath" }
+      }
+    },
+    "recipe": {
+      "type": "object",
+      "required": ["id", "name", "ingredients", "equipment"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^CK-ORD-[0-9]{3}$" },
+        "name": { "type": "string", "minLength": 1 },
+        "cuisine": {
+          "type": "string",
+          "description": "Country or region the dish comes from."
+        },
+        "fact": {
+          "type": "string",
+          "description": "Quirky trivia about the dish, printed on the order card."
+        },
+        "ingredients": {
+          "type": "object",
+          "description": "Required ingredient count per category.",
+          "minProperties": 1,
+          "maxProperties": 6,
+          "propertyNames": { "$ref": "#/$defs/ingredientCategory" },
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3
+          }
+        },
+        "equipment": { "$ref": "#/$defs/equipmentKind" },
+        "equipmentAlt": {
+          "description": "A second acceptable tool for this dish.",
+          "$ref": "#/$defs/equipmentKind"
+        },
+        "timeSeconds": {
+          "type": "integer",
+          "minimum": 30,
+          "maximum": 180,
+          "default": 90
+        },
+        "difficulty": {
+          "type": "string",
+          "enum": ["easy", "medium", "hard"],
+          "default": "medium"
+        }
+      }
+    }
+  }
+}

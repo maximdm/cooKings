@@ -1,0 +1,43 @@
+// Card art URLs, shared by the phone controller and the table screen.
+window.CK_ART = {
+  ingredient: {
+    dairy: '/art/ingredient/dairy.svg',
+    vegetables: '/art/ingredient/vegetables.svg',
+    meat: '/art/ingredient/meat.svg',
+    fish: '/art/ingredient/fish.svg',
+    fruits: '/art/ingredient/fruit.svg',
+    eggs: '/art/ingredient/eggs.svg',
+    flour: '/art/ingredient/flour.svg',
+    sugar: '/art/ingredient/sugar.svg',
+    mushrooms: '/art/ingredient/mushroom.svg',
+    seafood: '/art/ingredient/seafood.svg',
+    rice: '/art/ingredient/rice.svg',
+    pepper_salt: '/art/ingredient/Salt%20and%20pepper%20shakers.svg',
+    spices: '/art/ingredient/spices.svg',
+  },
+  equipment: {
+    knife: '/art/equipment/knife.svg',
+    oven: '/art/equipment/oven.svg',
+    pan: '/art/equipment/pan.svg',
+    steamer: '/art/equipment/steamer.svg',
+    blender: '/art/equipment/blender.svg',
+    food_processor: '/art/equipment/food_processor.svg',
+    grill: '/art/equipment/grill.svg',
+    freezer: '/art/equipment/freezer.svg',
+  },
+  special: {
+    freeze: '/art/special/freeze_turn.svg',
+    swap_turn: '/art/special/swap%20turn.svg',
+    change_hands: '/art/special/change%20hands%20of%20cards.svg',
+    minus_one_card: '/art/special/minus1.svg',
+    plus_one_card: '/art/special/plus1.svg',
+    rotate_hourglass: '/art/special/rotate%20hourglass.svg',
+    destroy_equipment: '/art/special/destroy%20equipment.svg',
+    throw_ingredient: '/art/special/throw%20one%20ingredient.svg',
+    burn_kitchen: '/art/special/burn%20kitchen.svg',
+  },
+  chef: {
+    king: '/art/chef/chef.svg',
+    saboteur: '/art/chef/toucan_chef_sabouteur.svg',
+  },
+};

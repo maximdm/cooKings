@@ -11,24 +11,26 @@ func jsonMarshal(v any) ([]byte, error) { return json.Marshal(v) }
 // View is the state sent to one client. Secret data (hands, chef cards) is
 // only included for the seat that owns it.
 type View struct {
-	Code     string       `json:"code"`
-	Started  bool         `json:"started"`
-	Phase    string       `json:"phase"` // lobby|playing|vote|over
-	Service  int          `json:"service"`
-	Current  int          `json:"current"`
-	TurnLeft float64      `json:"turnLeft"`
-	TurnWindow float64    `json:"turnWindow"`
-	IntermissionLeft float64 `json:"intermissionLeft"`
-	Orders   []OrderView  `json:"orders"`
-	Players  []PlayerView `json:"players"`
-	Me       *MeView      `json:"me,omitempty"`
-	You      int          `json:"you"`
-	Winner   int          `json:"winner"`
-	Feed     []string     `json:"feed"`
-	VoteOpen bool         `json:"voteOpen"`
-	Voted    bool         `json:"voted"`
-	MaxSeats int          `json:"maxSeats"`
-	Mode     string       `json:"mode"`
+	Code             string       `json:"code"`
+	Started          bool         `json:"started"`
+	Phase            string       `json:"phase"` // lobby|playing|intermission|vote|over
+	Service          int          `json:"service"`
+	Delivered        int          `json:"delivered"`
+	Failed           int          `json:"failed"`
+	Current          int          `json:"current"`
+	TurnLeft         float64      `json:"turnLeft"`
+	TurnWindow       float64      `json:"turnWindow"`
+	IntermissionLeft float64      `json:"intermissionLeft"`
+	Orders           []OrderView  `json:"orders"`
+	Players          []PlayerView `json:"players"`
+	Me               *MeView      `json:"me,omitempty"`
+	You              int          `json:"you"`
+	Winner           int          `json:"winner"`
+	Feed             []string     `json:"feed"`
+	VoteOpen         bool         `json:"voteOpen"`
+	Voted            bool         `json:"voted"`
+	MaxSeats         int          `json:"maxSeats"`
+	Mode             string       `json:"mode"`
 	// Card piles.
 	DeckCount      int    `json:"deckCount"`
 	DiscardCount   int    `json:"discardCount"`
@@ -123,6 +125,8 @@ func (r *Room) viewLocked(seat *Seat) View {
 
 	v.Started = true
 	v.Service = r.eng.Service()
+	v.Delivered = r.eng.Delivered()
+	v.Failed = r.eng.Failed()
 	v.Winner = r.eng.Winner()
 	v.DeckCount = r.eng.DrawPileCount()
 	v.DiscardCount = r.eng.DiscardCount()
@@ -149,19 +153,19 @@ func (r *Room) viewLocked(seat *Seat) View {
 	v.TurnWindow = r.cfg.TurnWindow.Seconds()
 	for _, o := range r.eng.Orders() {
 		ov := OrderView{
-			ID:        o.ID,
-			Name:      o.Recipe.Name,
-			Cuisine:   o.Recipe.Cuisine,
-			Fact:      o.Recipe.Fact,
-			TimeLeft:  o.TimeLeft.Seconds(),
-			Frozen:    o.Frozen,
-			Equipment: o.Recipe.Equipment,
-			Need:      o.Recipe.Ingredients,
-			Placed:    map[string]int{},
-			Burn:      o.Burn != nil,
-			BurnBy:    -1,
+			ID:           o.ID,
+			Name:         o.Recipe.Name,
+			Cuisine:      o.Recipe.Cuisine,
+			Fact:         o.Recipe.Fact,
+			TimeLeft:     o.TimeLeft.Seconds(),
+			Frozen:       o.Frozen,
+			Equipment:    o.Recipe.Equipment,
+			Need:         o.Recipe.Ingredients,
+			Placed:       map[string]int{},
+			Burn:         o.Burn != nil,
+			BurnBy:       -1,
 			EquipmentAlt: o.Recipe.EquipmentAlt,
-			Complete:  o.IngredientsComplete(),
+			Complete:     o.IngredientsComplete(),
 		}
 		for _, c := range o.Placed {
 			ov.Placed[c.Category]++

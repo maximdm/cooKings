@@ -42,43 +42,43 @@ type Room struct {
 	Mode      engine.Mode
 	MaxSeats  int
 
-	cfg     engine.Config
-	cards   []engine.Card
-	recipes []engine.Recipe
-	rng     *rand.Rand
+	cfg      engine.Config
+	cards    []engine.Card
+	recipes  []engine.Recipe
+	rng      *rand.Rand
 	botDelay time.Duration
 
-	mu         sync.Mutex
-	eng        *engine.Engine
-	seats      []*Seat
-	subs       map[int64]*sub
-	nextSub    int64
-	feed       []string
-	feedCursor int
-	started    bool
-	voteStart  time.Time
-	finished   time.Time
-	createdAt  time.Time
-	onDone     func()
-	seed       int64
+	mu          sync.Mutex
+	eng         *engine.Engine
+	seats       []*Seat
+	subs        map[int64]*sub
+	nextSub     int64
+	feed        []string
+	feedCursor  int
+	started     bool
+	voteStart   time.Time
+	finished    time.Time
+	createdAt   time.Time
+	onDone      func()
+	seed        int64
 	turnPlayer  int
 	turnStarted time.Time
 }
 
 func newRoom(code, hostToken string, mode engine.Mode, seats int, cfg engine.Config, cards []engine.Card, recipes []engine.Recipe, botDelay time.Duration) *Room {
 	return &Room{
-		Code:      code,
-		HostToken: hostToken,
-		Mode:      mode,
-		MaxSeats:  seats,
-		cfg:       cfg,
-		cards:     cards,
-		recipes:   recipes,
-		rng:       rand.New(rand.NewSource(time.Now().UnixNano())),
-		botDelay:  botDelay,
-		seats:     make([]*Seat, seats),
-		subs:      map[int64]*sub{},
-		createdAt: time.Now(),
+		Code:       code,
+		HostToken:  hostToken,
+		Mode:       mode,
+		MaxSeats:   seats,
+		cfg:        cfg,
+		cards:      cards,
+		recipes:    recipes,
+		rng:        rand.New(rand.NewSource(time.Now().UnixNano())),
+		botDelay:   botDelay,
+		seats:      make([]*Seat, seats),
+		subs:       map[int64]*sub{},
+		createdAt:  time.Now(),
 		turnPlayer: -1,
 	}
 }

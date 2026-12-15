@@ -10,19 +10,19 @@ type Config struct {
 	TurnWindow       time.Duration
 	// Intermission is the pause between services (0 disables it).
 	Intermission time.Duration
-	TargetCoins      int
-	TipCoins         int
-	FixCost          int
-	BuyCost          int
+	TargetCoins  int
+	TipCoins     int
+	FixCost      int
+	BuyCost      int
 	// Payout is the end-of-service payout for a chef, indexed by the
 	// number of delivered orders (0-3).
 	Payout [4]int
 	// SaboteurPerfect is paid to a saboteur after a perfect service.
 	SaboteurPerfect int
 	// SaboteurPerFail is paid to a saboteur for every failed order.
-	SaboteurPerFail int
-	VoteCook        int
-	VoteSaboteur    int
+	SaboteurPerFail  int
+	VoteCook         int
+	VoteSaboteur     int
 	MaxOrdersOnTable int
 }
 

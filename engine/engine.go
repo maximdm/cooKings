@@ -26,14 +26,14 @@ type Engine struct {
 	discard   []Card
 	orderDeck []Recipe
 
-	orders      []*Order
-	orderSeq    int
-	ordersDrawn int
-	delivered   int
-	failed      int
-	service     int
-	phase       Phase
-	closed      bool
+	orders           []*Order
+	orderSeq         int
+	ordersDrawn      int
+	delivered        int
+	failed           int
+	service          int
+	phase            Phase
+	closed           bool
 	intermissionLeft time.Duration
 
 	rotation []int // fair saboteur rotation queue

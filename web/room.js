@@ -323,7 +323,13 @@
         el = document.createElement('button');
         el.type = 'button';
         el.innerHTML = `
-          <div class="orderhead"><b></b><span></span></div>
+          <div class="orderhead">
+            <b></b>
+            <div class="glassbox" aria-hidden="true">
+              <img class="glass" src="/art/hourglass/hourglass_1.svg" alt="">
+              <span class="clock"></span>
+            </div>
+          </div>
           <div class="bar"><div></div></div>
           <div class="slots"></div>
           <div class="burn" hidden></div>`;
@@ -349,8 +355,8 @@
         (time < 10 ? ' urgent' : '') +
         (sel ? (targetable ? ' can-target' : ' dim') : '');
       el.querySelector('.orderhead b').textContent = o.name;
-      const clock = el.querySelector('.orderhead span');
-      clock.textContent = Math.ceil(time) + 's';
+      const clock = el.querySelector('.clock');
+      clock.textContent = Math.ceil(time);
       clock.classList.toggle('hot', time < 10);
       el.querySelector('.bar div').style.width = Math.min(100, (time / 90) * 100) + '%';
       const slotsEl = el.querySelector('.slots');

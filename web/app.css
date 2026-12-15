@@ -218,8 +218,6 @@ a.badge { text-decoration: none; }
 .order.urgent { border-color: var(--red); }
 .orderhead { display: flex; justify-content: space-between; align-items: baseline; font-size: 1.05rem; }
 .orderhead b { text-transform: uppercase; color: #292826; letter-spacing: .02em; }
-.orderhead span { color: var(--blue); font-weight: 800; font-variant-numeric: tabular-nums; }
-.orderhead span.hot { color: var(--red); }
 .bar { height: 6px; background: #e4dccb; border-radius: 4px; margin: 8px 0 10px; overflow: hidden; }
 .bar div { height: 100%; border-radius: 4px; background: linear-gradient(90deg, var(--green), var(--gold), var(--red)); }
 .order .bar div { transition: width .45s linear; }
@@ -309,12 +307,6 @@ body.table-page .order.urgent .bar div { background: var(--red); animation: blin
   margin: -12px -14px 10px;
 }
 .order .orderhead b { color: #fff; }
-.order .orderhead span {
-  background: #fff; color: #3176ca;
-  padding: 1px 9px; border-radius: 999px;
-  font-size: .8rem;
-}
-.order .orderhead span.hot { background: var(--red); color: #fff; }
 
 .chefinfo { padding: 0 16px 16px; }
 .chefcard {
@@ -473,6 +465,33 @@ body.table-page .order.urgent .bar div { background: var(--red); animation: blin
 .barrow { display: flex; align-items: center; gap: 10px; }
 .barrow .glass { width: 18px; height: 24px; }
 .barrow .bar { flex: 1; margin: 8px 0 10px; }
+
+/* animated hourglass with the countdown on top */
+.glassbox { position: relative; width: 46px; height: 56px; flex: 0 0 auto; margin-top: -6px; }
+.glassbox .glass {
+  width: 100%; height: 100%; object-fit: contain;
+  animation: glasswobble 2.6s ease-in-out infinite;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, .25));
+}
+.glassbox .clock {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 900; font-size: 1rem;
+  color: #1e4d80;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, .8);
+}
+.glassbox .clock.hot { color: var(--red); }
+.order.urgent .glassbox .glass { animation: glassflip 1s ease-in-out infinite; }
+.order.frozen .glassbox .glass { animation-play-state: paused; filter: hue-rotate(160deg) saturate(1.4); }
+.order.frozen .glassbox .clock { color: var(--sky); }
+@keyframes glasswobble { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+@keyframes glassflip {
+  0% { transform: rotate(0); }
+  45% { transform: rotate(180deg); }
+  55% { transform: rotate(180deg); }
+  100% { transform: rotate(360deg); }
+}
 .table-orders { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
 .big-order { font-size: 1.12rem; }
 .url { word-break: break-all; color: var(--gold); font-weight: 700; margin: 8px 0 14px; }

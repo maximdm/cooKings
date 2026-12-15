@@ -19,6 +19,8 @@
   let lastService = 0;
   let lastPhase = '';
   let lastFeedLine = '';
+  let tutStep = -1;
+  const TUT_KEY = 'cookings-tutorial-done';
 
   const $ = id => document.getElementById(id);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -82,7 +84,7 @@
       $('game').hidden = true;
       $('tabs').hidden = true;
       $('joinBox').hidden = false;
-      $('joinTitle').textContent = status === null ? 'Room not found - check the code' : 'Room lost (server restarted?) - join again';
+      $('joinTitle').textContent = status === null ? t('roomNotFound') : t('roomLost');
       $('joinBtn').hidden = false;
       $('nameInput').hidden = false;
       $('startBtn').hidden = true;
@@ -103,6 +105,42 @@
   $('nameInput').addEventListener('keydown', e => {
     if (e.key === 'Enter') $('joinBtn').click();
   });
+  $('tutNext').onclick = () => {
+    tutStep++;
+    renderTutorial();
+  };
+  $('tutSkip').onclick = () => closeTutorial();
+
+  function openTutorial() {
+    if (localStorage.getItem(TUT_KEY) || tutStep >= 0) return;
+    tutStep = 0;
+    renderTutorial();
+  }
+
+  function renderTutorial() {
+    const steps = [
+      { title: t('tutCardsTitle'), text: t('tutCardsText') },
+      { title: t('tutTableTitle'), text: t('tutTableText') },
+      { title: t('tutEquipTitle'), text: t('tutEquipText') },
+      { title: t('tutSabTitle'), text: t('tutSabText') },
+    ];
+    if (tutStep < 0 || tutStep >= steps.length) {
+      closeTutorial();
+      return;
+    }
+    $('tutorial').hidden = false;
+    $('tutTitle').textContent = steps[tutStep].title;
+    $('tutText').textContent = steps[tutStep].text;
+    $('tutNext').textContent = tutStep === steps.length - 1 ? t('gotIt') : t('next');
+    $('tutSkip').textContent = t('skip');
+    $('tutDots').textContent = steps.map((_, i) => (i === tutStep ? '●' : '○')).join(' ');
+  }
+
+  function closeTutorial() {
+    tutStep = -1;
+    $('tutorial').hidden = true;
+    localStorage.setItem(TUT_KEY, '1');
+  }
 
   // --- small synthesized sound effects ---
   let soundOn = true;
@@ -201,12 +239,12 @@
     if (!view.started) {
       $('game').hidden = true;
       $('tabs').hidden = true;
-      $('turnBar').textContent = 'Lobby - waiting for the host';
+      $('turnBar').textContent = t('lobby');
       $('turnBar').className = 'turnstrip';
       $('deckline').textContent = '';
       $('hint').textContent = '';
       $('joinBox').hidden = false;
-      $('joinTitle').textContent = token ? 'Waiting for the host to start…' : 'Join the kitchen';
+      $('joinTitle').textContent = token ? t('waitingHost') : t('joinKitchen');
       $('joinBtn').hidden = !!token;
       $('nameInput').hidden = !!token;
       $('startBtn').hidden = !view.canStart;
@@ -220,7 +258,7 @@
 
     const me = view.me;
     const serviceChanged = view.service !== lastService;
-    $('coins').textContent = (me ? me.coins : 0) + ' coins';
+    $('coins').textContent = t('coins', { n: me ? me.coins : 0 });
     if (me) {
       const coinsEl = $('coins');
       if (prevCoins !== null && me.coins !== prevCoins) {
@@ -232,8 +270,8 @@
         floatDelta(r.left - 34, r.top + 4, (me.coins > prevCoins ? '+' : '') + (me.coins - prevCoins), me.coins < prevCoins);
       }
       prevCoins = me.coins;
-      if (prevMisses !== null && me.misses > prevMisses && !me.out) stampTurn('SKIPPED!');
-      if (me.out && !prevOut) stampTurn('OUT FOR THIS SERVICE');
+      if (prevMisses !== null && me.misses > prevMisses && !me.out) stampTurn(t('skipped'));
+      if (me.out && !prevOut) stampTurn(t('outForService'));
       prevMisses = me.misses;
       prevOut = me.out;
 
@@ -251,22 +289,22 @@
       tb.classList.remove('mine');
       tb.classList.remove('stamp');
       if (view.phase === 'over') {
-        tb.textContent = view.winner >= 0 ? 'Game over - ' + playerName(view.winner) + ' wins!' : 'Game over';
+        tb.textContent = view.winner >= 0 ? t('gameOverWin', { name: playerName(view.winner) }) : t('gameOver');
       } else if (view.phase === 'intermission') {
-        tb.textContent = 'Service ' + view.service + ' complete - next in ' + Math.ceil(view.intermissionLeft || 0) + 's';
+        tb.textContent = t('serviceComplete', { n: view.service, n2: Math.ceil(view.intermissionLeft || 0) });
       } else if (view.phase === 'vote') {
-        tb.textContent = 'Voting time - who is the saboteur?';
+        tb.textContent = t('votingTime');
       } else if (view.current === view.you) {
-        tb.textContent = 'YOUR TURN - ' + Math.ceil(view.turnLeft) + 's';
+        tb.textContent = t('yourTurn', { n: Math.ceil(view.turnLeft) });
         tb.classList.add('mine');
       } else {
-        tb.textContent = playerName(view.current) + "'s turn - " + Math.ceil(view.turnLeft) + 's';
+        tb.textContent = t('otherTurn', { name: playerName(view.current), n: Math.ceil(view.turnLeft) });
       }
     }
 
     $('deckline').innerHTML =
-      `<img src="/static/cardback.svg" alt=""> ${view.deckCount ?? 0} draw · ` +
-      `${view.discardCount ?? 0} discard${view.discardTop ? ' (top: ' + esc(view.discardTop) + ')' : ''}`;
+      `<img src="/static/cardback.svg" alt=""> ${view.deckCount ?? 0} ${t('deckDraw')} · ` +
+      `${view.discardCount ?? 0} ${t('deckDiscard')}${view.discardTop ? ' (' + t('deckTop') + ': ' + esc(view.discardTop) + ')' : ''}`;
 
     const windowSecs = view.turnWindow || 15;
     const prog = view.phase === 'playing' ? Math.max(0, Math.min(1, view.turnLeft / windowSecs)) : 0;
@@ -339,7 +377,7 @@
         .onfinish = () => el.remove();
     }
     if (!view.orders.length) {
-      ordersEl.innerHTML = '<p class="muted pad">No orders on the table right now…</p>';
+      ordersEl.innerHTML = '<p class="muted pad">' + t('noOrders') + '</p>';
     }
 
     const plEl = $('players');
@@ -382,7 +420,7 @@
         handEl.appendChild(b);
       });
       if (!handEl.children.length) {
-        handEl.innerHTML = '<p class="muted small">No cards - you draw one on your next turn.</p>';
+        handEl.innerHTML = '<p class="muted small">' + t('noCards') + '</p>';
       } else if (serviceChanged || hand.length > prevHandLen) {
         Array.from(handEl.children).forEach((el, i) => {
           el.animate(
@@ -398,10 +436,8 @@
       ? `<div class="chefcard ${me.role === 'saboteur' ? 'sab' : 'king'}">
            <img src="${me.role === 'saboteur' ? (ART.chef || {}).saboteur : (ART.chef || {}).king}" alt="">
            <div>
-             <b>${me.role === 'saboteur' ? "You are Cu'cu'cu" : 'You are a King chef'}</b>
-             <p class="muted small">${me.role === 'saboteur'
-               ? 'Secretly make dishes fail and keep a straight face.'
-               : 'Cook as many dishes as you can - the saboteur is among you.'}</p>
+             <b>${me.role === 'saboteur' ? t('youSaboteur') : t('youKing')}</b>
+             <p class="muted small">${me.role === 'saboteur' ? t('sabHint') : t('kingHint')}</p>
            </div>
          </div>`
       : '';
@@ -411,16 +447,16 @@
     burnBtn.onclick = () => send({ type: 'special', card: selected });
 
     let hint;
-    if (view.phase === 'over') hint = 'Game over - thanks for playing!';
-    else if (!me) hint = 'Spectating';
-    else if (selected < 0) hint = myTurn ? 'Your turn: pick a card' : 'Waiting for ' + playerName(view.current);
-    else if (!myTurn) hint = 'Not your turn yet';
-    else if (sel.kind === 'ingredient') hint = 'Tap an order to add ' + sel.name;
-    else if (sel.kind === 'equipment') hint = 'Tap a ready order to plate it';
-    else if (PLAYER_TARGETS.includes(sel.effect)) hint = 'Tap a chef to target them';
-    else if (sel.effect === 'rotate_hourglass') hint = firstOrder ? 'Tap the second order' : 'Tap the first order';
-    else if (sel.effect === 'burn_kitchen') hint = 'Press the red button to burn it all';
-    else hint = 'Tap an order to target it';
+    if (view.phase === 'over') hint = t('hintOver');
+    else if (!me) hint = t('hintSpectating');
+    else if (selected < 0) hint = myTurn ? t('hintPick') : t('hintWaiting', { name: playerName(view.current) });
+    else if (!myTurn) hint = t('hintNotTurn');
+    else if (sel.kind === 'ingredient') hint = t('hintAdd', { name: sel.name });
+    else if (sel.kind === 'equipment') hint = t('hintPlate');
+    else if (PLAYER_TARGETS.includes(sel.effect)) hint = t('hintChef');
+    else if (sel.effect === 'rotate_hourglass') hint = firstOrder ? t('hintSecondOrder') : t('hintFirstOrder');
+    else if (sel.effect === 'burn_kitchen') hint = t('hintBurn');
+    else hint = t('hintTarget');
     $('hint').textContent = hint;
 
     const vb = $('voteBox');
@@ -432,22 +468,22 @@
         const targets = $('voteTargets');
         targets.innerHTML = '';
         if (view.phase === 'over') {
-          $('voteTitle').textContent = view.winner >= 0 ? playerName(view.winner) + ' wins!' : 'Game over';
-          $('voteSub').textContent = 'You finished with ' + me.coins + ' coins';
+          $('voteTitle').textContent = view.winner >= 0 ? t('wins', { name: playerName(view.winner) }) : t('gameOver');
+          $('voteSub').textContent = t('finishedCoins', { n: me.coins });
           const b = document.createElement('button');
           b.className = 'primary votebtn';
-          b.textContent = 'Main menu';
+          b.textContent = t('mainMenu');
           b.onclick = () => (location.href = '/');
           targets.appendChild(b);
         } else if (me.role === 'saboteur') {
-          $('voteTitle').textContent = 'Vote time';
-          $('voteSub').textContent = 'Saboteurs do not vote - keep a straight face';
+          $('voteTitle').textContent = t('voteSabTitle');
+          $('voteSub').textContent = t('voteSabSub');
         } else if (view.voted) {
-          $('voteTitle').textContent = 'Vote cast';
-          $('voteSub').textContent = 'Waiting for the others…';
+          $('voteTitle').textContent = t('voteCastTitle');
+          $('voteSub').textContent = t('voteCastSub');
         } else {
-          $('voteTitle').textContent = 'Who is the saboteur?';
-          $('voteSub').textContent = 'Point at one chef';
+          $('voteTitle').textContent = t('voteTitle');
+          $('voteSub').textContent = t('voteSub');
           for (const p of view.players) {
             if (p.id === me.id) continue;
             const b = document.createElement('button');
@@ -473,6 +509,8 @@
     if (myTurn && lastTurn !== view.you) SFX.turn();
     lastTurn = view.current;
 
+    openTutorial();
+
     if (serviceChanged) {
       splash('SERVICE ' + view.service);
       lastService = view.service;
@@ -495,7 +533,7 @@
     if (!view || !view.me || selected < 0) return;
     const card = view.me.hand[selected];
     if (!card) return;
-    if (!(view.phase === 'playing' && view.current === view.you)) return toast('Not your turn yet');
+    if (!(view.phase === 'playing' && view.current === view.you)) return toast(t('toastNotTurn'));
     if (card.kind === 'ingredient' || card.kind === 'equipment') {
       send({ type: card.kind, card: selected, order: orderId });
     } else if (card.kind === 'special') {
@@ -504,7 +542,7 @@
       } else if (card.effect === 'rotate_hourglass') {
         if (firstOrder === null) {
           firstOrder = orderId;
-          toast('Now tap the second order');
+          toast(t('toastSecondOrder'));
           render();
         } else if (firstOrder !== orderId) {
           send({ type: 'special', card: selected, order: firstOrder, targetOrder: orderId });
@@ -512,7 +550,7 @@
       } else if (card.effect === 'burn_kitchen') {
         send({ type: 'special', card: selected });
       } else {
-        toast('This card targets a chef - tap one in the Chefs list');
+        toast(t('toastChefTarget'));
       }
     }
   }
@@ -521,7 +559,7 @@
     if (!view || !view.me || selected < 0 || id === view.you) return;
     const card = view.me.hand[selected];
     if (!card || card.kind !== 'special' || !PLAYER_TARGETS.includes(card.effect)) return;
-    if (!(view.phase === 'playing' && view.current === view.you)) return toast('Not your turn yet');
+    if (!(view.phase === 'playing' && view.current === view.you)) return toast(t('toastNotTurn'));
     send({ type: 'special', card: selected, targetPlayer: id });
   }
 
@@ -582,8 +620,9 @@
   }
 
   document.title = code + ' - cooKINGS';
+  applyI18n();
   if (token) {
-    $('turnBar').textContent = 'Connecting…';
+    $('turnBar').textContent = t('connecting');
     connect();
   } else {
     $('joinBox').hidden = false;

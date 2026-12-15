@@ -53,22 +53,27 @@ func (e *Engine) Apply(a Action) error {
 	if p == nil {
 		return ErrNotNow
 	}
+	var err error
 	switch a.Type {
 	case ActPlayIngredient:
-		return e.playIngredient(p, a)
+		err = e.playIngredient(p, a)
 	case ActPlayEquipment:
-		return e.playEquipment(p, a)
+		err = e.playEquipment(p, a)
 	case ActPlaySpecial:
-		return e.playSpecial(p, a)
+		err = e.playSpecial(p, a)
 	case ActBuyIngredient:
-		return e.buyIngredient(p, a)
+		err = e.buyIngredient(p, a)
 	case ActFixBurn:
-		return e.fixBurn(p, a)
+		err = e.fixBurn(p, a)
 	case ActDiscard:
-		return e.discardCard(p, a)
+		err = e.discardCard(p, a)
 	default:
-		return ErrBadAction
+		err = ErrBadAction
 	}
+	if err == nil {
+		e.log = append(e.log, LogEntry{At: e.now, Kind: "action", Player: p.ID, Action: a})
+	}
+	return err
 }
 
 func (e *Engine) handCard(p *Player, i int) (Card, bool) {
@@ -92,9 +97,9 @@ func (e *Engine) playIngredient(p *Player, a Action) error {
 	o.Placed = append(o.Placed, card)
 	if needed <= 0 {
 		o.Burn = &Burn{By: p.ID, Card: card, Turn: e.turns}
-		e.log("burn", p.ID, o.ID, card.Category)
+		e.logEvent("burn", p.ID, o.ID, card.Category)
 	} else {
-		e.log("ingredient", p.ID, o.ID, card.Category)
+		e.logEvent("ingredient", p.ID, o.ID, card.Category)
 	}
 	p.Hand = append(p.Hand, e.drawCard())
 	e.endTurn(p)
@@ -118,7 +123,7 @@ func (e *Engine) playEquipment(p *Player, a Action) error {
 		tip = e.cfg.TipCoins
 	}
 	p.Coins += tip
-	e.log("equipment", p.ID, o.ID, fmt.Sprintf("%s tip %d", card.Tool, tip))
+	e.logEvent("equipment", p.ID, o.ID, fmt.Sprintf("%s tip %d", card.Tool, tip))
 	p.Hand = append(p.Hand, e.drawCard())
 	svc := e.service
 	e.resolveOrder(o, true, "equipment")
@@ -136,7 +141,7 @@ func (e *Engine) discardCard(p *Player, a Action) error {
 	}
 	e.discard = append(e.discard, c)
 	p.Hand = append(p.Hand, e.drawCard())
-	e.log("discard", p.ID, 0, c.Name)
+	e.logEvent("discard", p.ID, 0, c.Name)
 	e.endTurn(p)
 	return nil
 }
@@ -160,7 +165,7 @@ func (e *Engine) buyIngredient(p *Player, a Action) error {
 	p.Coins -= e.cfg.BuyCost
 	o.Bought = true
 	o.Placed = append(o.Placed, c)
-	e.log("buy", p.ID, o.ID, cat)
+	e.logEvent("buy", p.ID, o.ID, cat)
 	e.endTurn(p)
 	return nil
 }
@@ -192,7 +197,7 @@ func (e *Engine) fixBurn(p *Player, a Action) error {
 	e.discard = append(e.discard, wrong)
 	o.Placed = append(o.Placed, c)
 	o.Burn = nil
-	e.log("fix", p.ID, o.ID, cat)
+	e.logEvent("fix", p.ID, o.ID, cat)
 	e.endTurn(p)
 	return nil
 }
@@ -212,7 +217,8 @@ func (e *Engine) ApplyVote(voter, target int) error {
 		return ErrBadAction
 	}
 	e.votes[voter] = target
-	e.log("vote", voter, 0, e.players[target].Name)
+	e.log = append(e.log, LogEntry{At: e.now, Kind: "vote", Voter: voter, Target: target})
+	e.logEvent("vote", voter, 0, e.players[target].Name)
 	cooks := 0
 	for _, p := range e.players {
 		if p.Role != RoleSaboteur {
@@ -249,19 +255,19 @@ func (e *Engine) tallyVote() {
 			caught = true
 		}
 	}
-	e.log("vote-result", -1, 0, fmt.Sprintf("accused %v caught %v", accused, caught))
+	e.logEvent("vote-result", -1, 0, fmt.Sprintf("accused %v caught %v", accused, caught))
 	if caught {
 		for _, p := range e.players {
 			if p.Role != RoleSaboteur {
 				p.Coins += e.cfg.VoteCook
-				e.log("vote-pay", p.ID, 0, fmt.Sprintf("+%d", e.cfg.VoteCook))
+				e.logEvent("vote-pay", p.ID, 0, fmt.Sprintf("+%d", e.cfg.VoteCook))
 			}
 		}
 	} else {
 		for _, p := range e.players {
 			if p.Role == RoleSaboteur {
 				p.Coins += e.cfg.VoteSaboteur
-				e.log("vote-pay", p.ID, 0, fmt.Sprintf("+%d", e.cfg.VoteSaboteur))
+				e.logEvent("vote-pay", p.ID, 0, fmt.Sprintf("+%d", e.cfg.VoteSaboteur))
 			}
 		}
 	}

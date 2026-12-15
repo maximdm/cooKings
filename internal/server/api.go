@@ -52,6 +52,7 @@ func (s *Server) Routes() http.Handler {
 	mux.HandleFunc("GET /api/rooms/{code}/events", s.handleEvents)
 	mux.HandleFunc("POST /api/rooms/{code}/action", s.handleAction)
 	mux.HandleFunc("POST /api/rooms/{code}/vote", s.handleVote)
+	mux.HandleFunc("GET /api/rooms/{code}/log", s.handleLog)
 	mux.HandleFunc("GET /static/{file}", s.handleStatic)
 	mux.HandleFunc("GET /sw.js", s.handleServiceWorker)
 	mux.HandleFunc("GET /art/{kind}/{file}", s.handleArt)
@@ -283,6 +284,35 @@ func (s *Server) handleVote(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	writeJSON(w, 200, map[string]any{"ok": true})
+}
+
+// handleLog returns the seed and input log needed to replay the game.
+func (s *Server) handleLog(w http.ResponseWriter, r *http.Request) {
+	room := s.room(r.PathValue("code"))
+	if room == nil {
+		writeErr(w, http.StatusNotFound, "room not found")
+		return
+	}
+	room.mu.Lock()
+	defer room.mu.Unlock()
+	if room.eng == nil {
+		writeErr(w, http.StatusBadRequest, "game not started")
+		return
+	}
+	names := make([]string, len(room.eng.Players()))
+	for i, p := range room.eng.Players() {
+		names[i] = p.Name
+	}
+	mode := "mystery"
+	if room.Mode == engine.ModeMischief {
+		mode = "mischief"
+	}
+	writeJSON(w, http.StatusOK, map[string]any{
+		"seed":    room.seed,
+		"mode":    mode,
+		"players": names,
+		"log":     room.eng.Log(),
+	})
 }
 
 func actionType(s string) (engine.ActionType, bool) {

@@ -39,6 +39,7 @@ type Engine struct {
 	rotation []int // fair saboteur rotation queue
 	votes    map[int]int
 	events   []Event
+	log      []LogEntry
 	winner   int
 }
 
@@ -155,7 +156,7 @@ func (e *Engine) Votes() map[int]int {
 // IntermissionLeft returns the remaining pause before the next service.
 func (e *Engine) IntermissionLeft() time.Duration { return e.intermissionLeft }
 
-func (e *Engine) log(typ string, player, order int, detail string) {
+func (e *Engine) logEvent(typ string, player, order int, detail string) {
 	e.events = append(e.events, Event{At: e.now, Type: typ, Player: player, Order: order, Detail: detail})
 }
 
@@ -189,7 +190,7 @@ func (e *Engine) startService() {
 	for i, p := range e.players {
 		roles[i] = p.Name + ":" + p.Role.String()
 	}
-	e.log("service", -1, 0, fmt.Sprintf("service %d - %v", e.service, roles))
+	e.logEvent("service", -1, 0, fmt.Sprintf("service %d - %v", e.service, roles))
 }
 
 func (e *Engine) drawOrder() {
@@ -211,7 +212,7 @@ func (e *Engine) drawOrder() {
 	o := &Order{ID: e.orderSeq, Recipe: r, TimeLeft: t}
 	e.orders = append(e.orders, o)
 	e.ordersDrawn++
-	e.log("order", -1, o.ID, r.Name)
+	e.logEvent("order", -1, o.ID, r.Name)
 }
 
 func (e *Engine) removeOrder(o *Order) {
@@ -233,13 +234,13 @@ func (e *Engine) resolveOrder(o *Order, delivered bool, why string) {
 	}
 	if delivered {
 		e.delivered++
-		e.log("delivered", -1, o.ID, why)
+		e.logEvent("delivered", -1, o.ID, why)
 		for _, x := range e.orders {
 			x.Frozen = false
 		}
 	} else {
 		e.failed++
-		e.log("failed", -1, o.ID, why)
+		e.logEvent("failed", -1, o.ID, why)
 		if e.failed >= e.cfg.OrdersPerService {
 			e.closed = true
 		}
@@ -260,19 +261,19 @@ func (e *Engine) failOrder(o *Order, why string) {
 }
 
 func (e *Engine) endService() {
-	e.log("service-end", -1, 0, fmt.Sprintf("delivered %d, failed %d", e.delivered, e.failed))
+	e.logEvent("service-end", -1, 0, fmt.Sprintf("delivered %d, failed %d", e.delivered, e.failed))
 	for _, p := range e.players {
 		if p.Role == RoleSaboteur {
 			continue
 		}
 		pay := e.cfg.Payout[e.delivered]
 		p.Coins += pay
-		e.log("payout", p.ID, 0, fmt.Sprintf("chef +%d", pay))
+		e.logEvent("payout", p.ID, 0, fmt.Sprintf("chef +%d", pay))
 	}
 	if e.mode == ModeMystery {
 		e.phase = PhaseVote
 		e.votes = map[int]int{}
-		e.log("vote-open", -1, 0, "")
+		e.logEvent("vote-open", -1, 0, "")
 		return
 	}
 	e.paySaboteurs()
@@ -290,13 +291,13 @@ func (e *Engine) paySaboteurs() {
 		}
 		pay += e.failed * e.cfg.SaboteurPerFail
 		p.Coins += pay
-		e.log("payout", p.ID, 0, fmt.Sprintf("saboteur +%d", pay))
+		e.logEvent("payout", p.ID, 0, fmt.Sprintf("saboteur +%d", pay))
 	}
 }
 
 func (e *Engine) finishService() {
 	for _, p := range e.players {
-		e.log("reveal", p.ID, 0, p.Role.String())
+		e.logEvent("reveal", p.ID, 0, p.Role.String())
 	}
 	best := -1
 	for _, p := range e.players {
@@ -325,12 +326,12 @@ func (e *Engine) finishService() {
 			e.win(leaders[0])
 			return
 		}
-		e.log("tie", -1, 0, "extra service")
+		e.logEvent("tie", -1, 0, "extra service")
 	}
 	if e.cfg.Intermission > 0 {
 		e.phase = PhaseIntermission
 		e.intermissionLeft = e.cfg.Intermission
-		e.log("intermission", -1, 0, e.cfg.Intermission.String())
+		e.logEvent("intermission", -1, 0, e.cfg.Intermission.String())
 		return
 	}
 	e.startService()
@@ -339,7 +340,7 @@ func (e *Engine) finishService() {
 func (e *Engine) win(id int) {
 	e.winner = id
 	e.phase = PhaseGameOver
-	e.log("game-over", id, 0, e.players[id].Name)
+	e.logEvent("game-over", id, 0, e.players[id].Name)
 }
 
 // --- time and turns ----------------------------------------------------
@@ -406,10 +407,10 @@ func (e *Engine) missTurn() {
 		return
 	}
 	p.Misses++
-	e.log("miss", p.ID, 0, "")
+	e.logEvent("miss", p.ID, 0, "")
 	if p.Misses >= 2 {
 		p.Out = true
-		e.log("out", p.ID, 0, "")
+		e.logEvent("out", p.ID, 0, "")
 		e.failBurnsOf(p)
 	}
 	e.nextTurn()

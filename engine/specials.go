@@ -13,7 +13,7 @@ func (e *Engine) playSpecial(p *Player, a Action) error {
 	p.RemoveCard(a.Card)
 	e.discard = append(e.discard, card)
 	p.Hand = append(p.Hand, e.drawCard())
-	e.log("special", p.ID, a.Order, card.Effect)
+	e.logEvent("special", p.ID, a.Order, card.Effect)
 	e.endTurn(p)
 	return nil
 }

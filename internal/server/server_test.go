@@ -81,6 +81,10 @@ func TestCreateJoinStart(t *testing.T) {
 	if code != 200 {
 		t.Fatalf("start = %d", code)
 	}
+	code, out = doJSON(t, h, "GET", "/api/rooms/"+roomCode+"/log", nil)
+	if code != 200 || out["seed"] == nil || out["log"] == nil {
+		t.Fatalf("log endpoint: %d %v", code, out)
+	}
 	code, _ = doJSON(t, h, "POST", "/api/rooms/"+roomCode+"/join", map[string]any{"name": "Late"})
 	if code != http.StatusBadRequest {
 		t.Fatalf("join after start = %d, want 400", code)

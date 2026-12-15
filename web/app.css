@@ -527,6 +527,21 @@ body.table-page .order.urgent .bar div { background: var(--red); animation: blin
 }
 .winner .winname { font-size: 2.6rem; animation: stampIn .5s .35s both; }
 .winner .winsub { font-size: 1.1rem; color: var(--muted); margin-top: 6px; animation: fadeUp .4s .5s both; }
+
+/* --- tutorial --- */
+.tutcard {
+  background: linear-gradient(165deg, rgba(255, 255, 255, .1), rgba(255, 255, 255, .03));
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  padding: 22px;
+  max-width: 420px;
+  width: 92vw;
+  box-shadow: var(--shadow);
+  text-align: left;
+}
+.tutdots { color: var(--gold); letter-spacing: .25em; font-size: .8rem; margin-bottom: 6px; }
+.tutcard h2 { margin: 0 0 6px; }
+.tutactions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 16px; }
 .winner .trophy { font-size: 5rem; animation: trophyBounce .8s cubic-bezier(.2, 1.6, .4, 1) both; }
 .winner-actions { display: flex; gap: 12px; margin-top: 22px; font-size: 1rem; animation: fadeUp .4s .6s both; }
 .winner-actions .btn { color: var(--text); background: rgba(255, 255, 255, .06); border: 1px solid var(--line); border-radius: 12px; padding: 10px 16px; text-decoration: none; font-weight: 700; }

@@ -358,6 +358,64 @@ func TestIntermission(t *testing.T) {
 	}
 }
 
+func TestReplay(t *testing.T) {
+	a := newTest(t, 4, ModeMystery)
+	rng := rand.New(rand.NewSource(5))
+	for i := 0; i < 300 && !a.Over(); i++ {
+		switch a.Phase() {
+		case PhasePlaying:
+			a.Tick(time.Duration(rng.Intn(2000)) * time.Millisecond)
+			if a.Phase() != PhasePlaying {
+				continue
+			}
+			p := a.CurrentPlayer()
+			if p == nil || len(p.Hand) == 0 {
+				continue
+			}
+			_ = a.Apply(Action{Type: ActDiscard, Card: rng.Intn(len(p.Hand))})
+		case PhaseVote:
+			for _, p := range a.Players() {
+				if a.Phase() != PhaseVote {
+					break
+				}
+				if p.Role == RoleSaboteur {
+					continue
+				}
+				if _, ok := a.Votes()[p.ID]; ok {
+					continue
+				}
+				_ = a.ApplyVote(p.ID, (p.ID+1)%len(a.Players()))
+			}
+		case PhaseIntermission:
+			a.Tick(250 * time.Millisecond)
+		}
+	}
+	if len(a.Log()) == 0 {
+		t.Fatal("empty log")
+	}
+	names := make([]string, len(a.Players()))
+	for i, p := range a.Players() {
+		names[i] = p.Name
+	}
+	b, err := Replay(a.cfg, a.mode, testCards(), testRecipes(), names, 42, a.Log())
+	if err != nil {
+		t.Fatalf("replay: %v", err)
+	}
+	// Catch up to the end of the original game.
+	if a.Now() > b.Now() {
+		b.Tick(a.Now() - b.Now())
+	}
+	ea, eb := a.Events(), b.Events()
+	if len(ea) != len(eb) {
+		t.Fatalf("replay event count %d != %d", len(eb), len(ea))
+	}
+	for i := range ea {
+		if ea[i] != eb[i] {
+			t.Fatalf("event %d differs:\n%v\n%v", i, ea[i], eb[i])
+		}
+	}
+}
+
 func TestDeterminism(t *testing.T) {
 	a := newTest(t, 5, ModeMystery)
 	b := newTest(t, 5, ModeMystery)

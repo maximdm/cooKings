@@ -60,6 +60,7 @@ type Room struct {
 	finished   time.Time
 	createdAt  time.Time
 	onDone     func()
+	seed       int64
 	turnPlayer  int
 	turnStarted time.Time
 }
@@ -130,7 +131,8 @@ func (r *Room) Start() error {
 			names[i] = fmt.Sprintf("Bot %d", i+1)
 		}
 	}
-	r.eng = engine.New(r.cfg, r.Mode, r.cards, r.recipes, names, time.Now().UnixNano())
+	r.seed = time.Now().UnixNano()
+	r.eng = engine.New(r.cfg, r.Mode, r.cards, r.recipes, names, r.seed)
 	r.started = true
 	return nil
 }
